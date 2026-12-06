@@ -18,6 +18,11 @@ public static partial class TeamPlannerCodeService
             .Take(MaxSlots)
             .ToList();
 
+        if (codes.Count == 0)
+        {
+            return string.Empty;
+        }
+
         var sb = new StringBuilder(2 + MaxSlots * 3 + 10);
         sb.Append("02");
         for (var i = 0; i < MaxSlots; i++)

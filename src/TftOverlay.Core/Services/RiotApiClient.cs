@@ -98,6 +98,18 @@ public sealed class RiotApiClient
         return await GetJsonAsync<LeagueListDto>(url, apiKey, ct).ConfigureAwait(false);
     }
 
+    public async Task<List<LeagueEntryDto>> GetLeagueEntriesByTierAsync(
+        string region,
+        string tier,
+        string division,
+        string apiKey,
+        CancellationToken ct = default)
+    {
+        var host = GetPlatformHost(region);
+        var url = $"https://{host}/tft/league/v1/entries/{Uri.EscapeDataString(tier.ToUpperInvariant())}/{Uri.EscapeDataString(division.ToUpperInvariant())}?queue=RANKED_TFT&page=1";
+        return await GetJsonAsync<List<LeagueEntryDto>>(url, apiKey, ct).ConfigureAwait(false);
+    }
+
     public async Task<SummonerDto> GetSummonerByIdAsync(string region, string summonerId, string apiKey, CancellationToken ct = default)
     {
         var host = GetPlatformHost(region);

@@ -42,6 +42,38 @@ public static class StarterMetaGenerator
             .Take(9)
             .ToList();
 
+        // Fallback when static source (e.g., DataDragon live patch) has champions without per-unit traits
+        if (traitGroups.Count == 0)
+        {
+            var highCost = catalog.Champions.Where(c => c.Cost >= 4).ToList();
+            var midCost = catalog.Champions.Where(c => c.Cost is 2 or 3).ToList();
+            var lowCost = catalog.Champions.Where(c => c.Cost <= 2).ToList();
+
+            var pool = catalog.Champions.OrderByDescending(c => c.Cost).ToList();
+            var bucketCount = Math.Min(5, Math.Max(1, pool.Count / 6));
+            for (var b = 0; b < bucketCount; b++)
+            {
+                var chunk = new List<ChampionInfo>();
+                if (highCost.Count > b) chunk.Add(highCost[b]);
+                if (highCost.Count > b + 3) chunk.Add(highCost[b + 3]);
+                chunk.AddRange(midCost.Skip(b * 3).Take(4));
+                chunk.AddRange(lowCost.Skip(b * 2).Take(3));
+                foreach (var extra in pool)
+                {
+                    if (chunk.Count >= 8) break;
+                    if (!chunk.Any(x => x.ApiName.Equals(extra.ApiName, StringComparison.OrdinalIgnoreCase)))
+                    {
+                        chunk.Add(extra);
+                    }
+                }
+
+                if (chunk.Count >= 4)
+                {
+                    traitGroups.Add(new { Trait = "Meta", Champs = chunk.DistinctBy(c => c.ApiName).ToList() });
+                }
+            }
+        }
+
         var comps = new List<MetaComp>();
         string[] tiers = ["S", "S", "A", "A", "A", "B", "B", "B", "C"];
         double[] avgPlaces = [3.82, 3.98, 4.18, 4.24, 4.35, 4.46, 4.52, 4.61, 4.72];

@@ -46,14 +46,46 @@ public sealed partial class CDragonSyncService
         var versionsJson = await FetchStringWithRetryAsync(VersionsUrl, ct).ConfigureAwait(false);
         var patchVersion = ParseLatestPatchVersion(versionsJson);
 
-        progress?.Report(new SyncProgress("TeamPlanner", 30, "Đang tải danh sách mùa và mã Team Planner..."));
-        var teamPlannerJson = await FetchStringWithRetryAsync(TeamPlannerUrl, ct).ConfigureAwait(false);
+        progress?.Report(new SyncProgress("DDragon", 35, $"Đang tải dữ liệu nhanh Patch {patchVersion} (DataDragon)..."));
+        var tpTask = TryFetchStringAsync(TeamPlannerUrl, ct);
+        var ddChampTask = FetchStringWithRetryAsync(GetDDragonUrl(patchVersion, "tft-champion.json"), ct);
+        var ddTraitTask = FetchStringWithRetryAsync(GetDDragonUrl(patchVersion, "tft-trait.json"), ct);
+        var ddItemTask = FetchStringWithRetryAsync(GetDDragonUrl(patchVersion, "tft-item.json"), ct);
+        await Task.WhenAll((Task)tpTask, ddChampTask, ddTraitTask, ddItemTask).ConfigureAwait(false);
 
-        progress?.Report(new SyncProgress("Catalog", 55, "Đang tải dữ liệu tướng, tộc/hệ, trang bị tiếng Việt..."));
-        using var viDoc = await FetchJsonDocumentWithRetryAsync(ViVnCatalogUrl, ct).ConfigureAwait(false);
+        var teamPlannerJson = await tpTask.ConfigureAwait(false);
+        var ddCatalog = ParseDDragonCatalog(
+            await ddChampTask.ConfigureAwait(false),
+            await ddTraitTask.ConfigureAwait(false),
+            await ddItemTask.ConfigureAwait(false),
+            teamPlannerJson,
+            patchVersion);
 
-        progress?.Report(new SyncProgress("Parse", 80, "Đang chuẩn hóa dữ liệu mùa hiện tại..."));
-        var catalog = ParseCatalog(viDoc, teamPlannerJson, patchVersion, preferredSetNumber);
+        var tpSets = ParseTeamPlanner(teamPlannerJson ?? string.Empty).Keys;
+        ddCatalog.AvailableSets = ddCatalog.AvailableSets
+            .Concat(tpSets)
+            .Distinct()
+            .OrderByDescending(x => x)
+            .ToList();
+
+        StaticCatalog catalog;
+        if (preferredSetNumber is > 0 && preferredSetNumber.Value != ddCatalog.SetNumber)
+        {
+            progress?.Report(new SyncProgress("Catalog", 60, $"Đang tải dữ liệu Set {preferredSetNumber.Value} từ CommunityDragon..."));
+            using var viDoc = await FetchJsonDocumentWithRetryAsync(ViVnCatalogUrl, ct).ConfigureAwait(false);
+            progress?.Report(new SyncProgress("Parse", 85, "Đang chuẩn hóa dữ liệu mùa đã chọn..."));
+            catalog = ParseCatalog(viDoc, teamPlannerJson ?? string.Empty, patchVersion, preferredSetNumber);
+            catalog.AvailableSets = catalog.AvailableSets
+                .Concat([ddCatalog.SetNumber])
+                .Distinct()
+                .OrderByDescending(x => x)
+                .ToList();
+        }
+        else
+        {
+            progress?.Report(new SyncProgress("Parse", 85, $"Đang chuẩn hóa dữ liệu Set {ddCatalog.SetNumber}..."));
+            catalog = ddCatalog;
+        }
 
         _paths.EnsureDirectories();
         await JsonFileStore.SaveAtomicAsync(_paths.GetStaticCatalogPath(catalog.SetNumber), catalog, ct)
@@ -61,6 +93,251 @@ public sealed partial class CDragonSyncService
 
         progress?.Report(new SyncProgress("Done", 100, $"Đã đồng bộ Set {catalog.SetNumber} (Patch {catalog.PatchVersion})"));
         return catalog;
+    }
+
+    public static string GetDDragonUrl(string patchVersion, string fileName) =>
+        $"https://ddragon.leagueoflegends.com/cdn/{patchVersion}/data/vi_VN/{fileName}";
+
+    private static readonly Dictionary<string, string[]> UniversalRecipes = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["Deathblade"] = ["TFT_Item_BFSword", "TFT_Item_BFSword"],
+        ["GiantSlayer"] = ["TFT_Item_BFSword", "TFT_Item_RecurveBow"],
+        ["HextechGunblade"] = ["TFT_Item_BFSword", "TFT_Item_NeedlesslyLargeRod"],
+        ["SpearOfShojin"] = ["TFT_Item_BFSword", "TFT_Item_TearOfTheGoddess"],
+        ["EdgeOfNight"] = ["TFT_Item_BFSword", "TFT_Item_ChainVest"],
+        ["GuardianAngel"] = ["TFT_Item_BFSword", "TFT_Item_ChainVest"],
+        ["Bloodthirster"] = ["TFT_Item_BFSword", "TFT_Item_NegatronCloak"],
+        ["SteraksGage"] = ["TFT_Item_BFSword", "TFT_Item_GiantsBelt"],
+        ["InfinityEdge"] = ["TFT_Item_BFSword", "TFT_Item_SparringGloves"],
+        ["RedBuff"] = ["TFT_Item_RecurveBow", "TFT_Item_RecurveBow"],
+        ["RapidFireCannon"] = ["TFT_Item_RecurveBow", "TFT_Item_RecurveBow"],
+        ["GuinsoosRageblade"] = ["TFT_Item_RecurveBow", "TFT_Item_NeedlesslyLargeRod"],
+        ["VoidStaff"] = ["TFT_Item_RecurveBow", "TFT_Item_TearOfTheGoddess"],
+        ["StatikkShiv"] = ["TFT_Item_RecurveBow", "TFT_Item_TearOfTheGoddess"],
+        ["TitansResolve"] = ["TFT_Item_RecurveBow", "TFT_Item_ChainVest"],
+        ["KrakensFury"] = ["TFT_Item_RecurveBow", "TFT_Item_NegatronCloak"],
+        ["RunaansHurricane"] = ["TFT_Item_RecurveBow", "TFT_Item_NegatronCloak"],
+        ["NashorsTooth"] = ["TFT_Item_RecurveBow", "TFT_Item_GiantsBelt"],
+        ["LastWhisper"] = ["TFT_Item_RecurveBow", "TFT_Item_SparringGloves"],
+        ["RabadonsDeathcap"] = ["TFT_Item_NeedlesslyLargeRod", "TFT_Item_NeedlesslyLargeRod"],
+        ["ArchangelsStaff"] = ["TFT_Item_NeedlesslyLargeRod", "TFT_Item_TearOfTheGoddess"],
+        ["Crownguard"] = ["TFT_Item_NeedlesslyLargeRod", "TFT_Item_ChainVest"],
+        ["IonicSpark"] = ["TFT_Item_NeedlesslyLargeRod", "TFT_Item_NegatronCloak"],
+        ["Morellonomicon"] = ["TFT_Item_NeedlesslyLargeRod", "TFT_Item_GiantsBelt"],
+        ["JeweledGauntlet"] = ["TFT_Item_NeedlesslyLargeRod", "TFT_Item_SparringGloves"],
+        ["BlueBuff"] = ["TFT_Item_TearOfTheGoddess", "TFT_Item_TearOfTheGoddess"],
+        ["ProtectorsVow"] = ["TFT_Item_TearOfTheGoddess", "TFT_Item_ChainVest"],
+        ["FrozenHeart"] = ["TFT_Item_TearOfTheGoddess", "TFT_Item_ChainVest"],
+        ["AdaptiveHelm"] = ["TFT_Item_TearOfTheGoddess", "TFT_Item_NegatronCloak"],
+        ["SpiritVisage"] = ["TFT_Item_TearOfTheGoddess", "TFT_Item_GiantsBelt"],
+        ["Redemption"] = ["TFT_Item_TearOfTheGoddess", "TFT_Item_GiantsBelt"],
+        ["HandOfJustice"] = ["TFT_Item_TearOfTheGoddess", "TFT_Item_SparringGloves"],
+        ["BrambleVest"] = ["TFT_Item_ChainVest", "TFT_Item_ChainVest"],
+        ["GargoyleStoneplate"] = ["TFT_Item_ChainVest", "TFT_Item_NegatronCloak"],
+        ["SunfireCape"] = ["TFT_Item_ChainVest", "TFT_Item_GiantsBelt"],
+        ["SteadfastHeart"] = ["TFT_Item_ChainVest", "TFT_Item_SparringGloves"],
+        ["DragonsClaw"] = ["TFT_Item_NegatronCloak", "TFT_Item_NegatronCloak"],
+        ["Evenshroud"] = ["TFT_Item_NegatronCloak", "TFT_Item_GiantsBelt"],
+        ["Quicksilver"] = ["TFT_Item_NegatronCloak", "TFT_Item_SparringGloves"],
+        ["WarmogsArmor"] = ["TFT_Item_GiantsBelt", "TFT_Item_GiantsBelt"],
+        ["StrikersFlail"] = ["TFT_Item_GiantsBelt", "TFT_Item_SparringGloves"],
+        ["Guardbreaker"] = ["TFT_Item_GiantsBelt", "TFT_Item_SparringGloves"],
+        ["ThiefsGloves"] = ["TFT_Item_SparringGloves", "TFT_Item_SparringGloves"],
+        ["TacticiansCrown"] = ["TFT_Item_Spatula", "TFT_Item_Spatula"],
+        ["TacticiansCape"] = ["TFT_Item_Spatula", "TFT_Item_FryingPan"],
+        ["TacticiansShield"] = ["TFT_Item_FryingPan", "TFT_Item_FryingPan"]
+    };
+
+    public static StaticCatalog ParseDDragonCatalog(
+        string champJson,
+        string traitJson,
+        string itemJson,
+        string? teamPlannerJson,
+        string patchVersion)
+    {
+        using var champDoc = JsonDocument.Parse(champJson);
+        using var traitDoc = JsonDocument.Parse(traitJson);
+        using var itemDoc = JsonDocument.Parse(itemJson);
+
+        var teamPlannerBySet = ParseTeamPlanner(teamPlannerJson ?? string.Empty);
+
+        var setVotes = new Dictionary<int, int>();
+        void VoteIds(JsonElement rootEl)
+        {
+            if (!rootEl.TryGetProperty("data", out var dataEl) || dataEl.ValueKind != JsonValueKind.Object) return;
+            foreach (var prop in dataEl.EnumerateObject())
+            {
+                var id = GetString(prop.Value, "id");
+                if (string.IsNullOrWhiteSpace(id)) id = prop.Name;
+                var m = SetNumberInIdRegex().Match(id);
+                if (m.Success)
+                {
+                    var grp = m.Groups[1].Success ? m.Groups[1].Value : (m.Groups[2].Success ? m.Groups[2].Value : m.Groups[3].Value);
+                    if (int.TryParse(grp, out var sNum) && sNum is >= 10 and <= 99)
+                    {
+                        setVotes[sNum] = setVotes.GetValueOrDefault(sNum) + 1;
+                    }
+                }
+            }
+        }
+
+        VoteIds(champDoc.RootElement);
+        VoteIds(traitDoc.RootElement);
+
+        var detectedSet = setVotes.Count > 0
+            ? setVotes.OrderByDescending(kv => kv.Value).ThenByDescending(kv => kv.Key).First().Key
+            : (teamPlannerBySet.Keys.Count > 0 ? teamPlannerBySet.Keys.Max() : 19);
+
+        teamPlannerBySet.TryGetValue(detectedSet, out var tpMap);
+        tpMap ??= new Dictionary<string, TeamPlannerEntry>(StringComparer.OrdinalIgnoreCase);
+
+        var champions = new List<ChampionInfo>();
+        if (champDoc.RootElement.TryGetProperty("data", out var champData) && champData.ValueKind == JsonValueKind.Object)
+        {
+            foreach (var prop in champData.EnumerateObject())
+            {
+                var el = prop.Value;
+                var apiName = GetString(el, "id");
+                if (string.IsNullOrWhiteSpace(apiName)) apiName = prop.Name;
+                var cost = GetInt(el, "cost", GetInt(el, "tier", 0));
+                if (cost is < 1 or > 10) continue;
+
+                var name = GetString(el, "name");
+                if (string.IsNullOrWhiteSpace(name)) name = apiName;
+
+                var iconFile = string.Empty;
+                if (el.TryGetProperty("image", out var imgEl) && imgEl.ValueKind == JsonValueKind.Object)
+                {
+                    iconFile = GetString(imgEl, "icon");
+                    if (string.IsNullOrWhiteSpace(iconFile)) iconFile = GetString(imgEl, "full");
+                }
+
+                tpMap.TryGetValue(apiName, out var tpEntry);
+                champions.Add(new ChampionInfo
+                {
+                    ApiName = apiName,
+                    Name = name,
+                    Cost = cost,
+                    Traits = [],
+                    TeamPlannerCode = tpEntry?.Code ?? 0,
+                    IconUrl = string.IsNullOrWhiteSpace(iconFile)
+                        ? string.Empty
+                        : $"https://ddragon.leagueoflegends.com/cdn/{patchVersion}/img/tft-champion/{iconFile}"
+                });
+            }
+        }
+
+        var traits = new List<TraitInfo>();
+        if (traitDoc.RootElement.TryGetProperty("data", out var traitData) && traitData.ValueKind == JsonValueKind.Object)
+        {
+            foreach (var prop in traitData.EnumerateObject())
+            {
+                var el = prop.Value;
+                var apiName = GetString(el, "id");
+                if (string.IsNullOrWhiteSpace(apiName)) apiName = prop.Name;
+                var name = GetString(el, "name");
+                if (string.IsNullOrWhiteSpace(name)) continue;
+
+                var iconFile = string.Empty;
+                if (el.TryGetProperty("image", out var imgEl) && imgEl.ValueKind == JsonValueKind.Object)
+                {
+                    iconFile = GetString(imgEl, "full");
+                }
+
+                traits.Add(new TraitInfo
+                {
+                    ApiName = apiName,
+                    Name = name,
+                    IconUrl = string.IsNullOrWhiteSpace(iconFile)
+                        ? string.Empty
+                        : $"https://ddragon.leagueoflegends.com/cdn/{patchVersion}/img/tft-trait/{iconFile}"
+                });
+            }
+        }
+
+        var baseMap = new Dictionary<string, ItemInfo>(StringComparer.OrdinalIgnoreCase);
+        var completedItems = new List<ItemInfo>();
+
+        if (itemDoc.RootElement.TryGetProperty("data", out var itemData) && itemData.ValueKind == JsonValueKind.Object)
+        {
+            foreach (var prop in itemData.EnumerateObject())
+            {
+                var el = prop.Value;
+                var apiName = GetString(el, "id");
+                if (string.IsNullOrWhiteSpace(apiName)) apiName = prop.Name;
+                var name = GetString(el, "name");
+                if (string.IsNullOrWhiteSpace(name)) continue;
+
+                var iconFile = string.Empty;
+                if (el.TryGetProperty("image", out var imgEl) && imgEl.ValueKind == JsonValueKind.Object)
+                {
+                    iconFile = GetString(imgEl, "full");
+                }
+
+                var iconUrl = string.IsNullOrWhiteSpace(iconFile)
+                    ? string.Empty
+                    : $"https://ddragon.leagueoflegends.com/cdn/{patchVersion}/img/tft-item/{iconFile}";
+
+                var normalizedBase = NormalizeComponentApiName(apiName);
+                if (normalizedBase != null)
+                {
+                    baseMap[normalizedBase] = new ItemInfo
+                    {
+                        ApiName = normalizedBase,
+                        Name = name,
+                        IconUrl = iconUrl,
+                        IsBaseComponent = true,
+                        IsEmblem = false
+                    };
+                    continue;
+                }
+
+                var shortKey = apiName;
+                if (shortKey.StartsWith("DA_", StringComparison.OrdinalIgnoreCase))
+                {
+                    shortKey = shortKey["DA_".Length..];
+                }
+                else if (shortKey.StartsWith("TFT_Item_", StringComparison.OrdinalIgnoreCase))
+                {
+                    shortKey = shortKey["TFT_Item_".Length..];
+                }
+
+                var composition = UniversalRecipes.TryGetValue(shortKey, out var recipe)
+                    ? recipe.ToList()
+                    : new List<string>();
+
+                var isEmblem = apiName.Contains("Emblem", StringComparison.OrdinalIgnoreCase);
+
+                completedItems.Add(new ItemInfo
+                {
+                    ApiName = apiName,
+                    Name = name,
+                    Composition = composition,
+                    IconUrl = iconUrl,
+                    IsBaseComponent = false,
+                    IsEmblem = isEmblem
+                });
+            }
+        }
+
+        var orderedBase = new List<ItemInfo>();
+        foreach (var key in StandardComponentOrder)
+        {
+            if (baseMap.TryGetValue(key, out var item)) orderedBase.Add(item);
+        }
+
+        return new StaticCatalog
+        {
+            SetNumber = detectedSet,
+            SetKey = $"TFTSet{detectedSet}",
+            PatchVersion = patchVersion,
+            SyncedAtUtc = DateTimeOffset.UtcNow,
+            AvailableSets = [detectedSet],
+            Champions = champions.OrderBy(c => c.Cost).ThenBy(c => c.Name, StringComparer.CurrentCultureIgnoreCase).ToList(),
+            Traits = traits.OrderBy(t => t.Name, StringComparer.CurrentCultureIgnoreCase).ToList(),
+            BaseComponents = orderedBase,
+            CompletedItems = completedItems.OrderBy(i => i.Composition.Count == 0).ThenBy(i => i.IsEmblem).ThenBy(i => i.Name, StringComparer.CurrentCultureIgnoreCase).ToList()
+        };
     }
 
     public static string ParseLatestPatchVersion(string versionsJson)
@@ -492,6 +769,22 @@ public sealed partial class CDragonSyncService
         throw new InvalidOperationException($"Không thể tải dữ liệu từ {url}: {lastEx?.Message}", lastEx);
     }
 
+    private async Task<string?> TryFetchStringAsync(string url, CancellationToken ct)
+    {
+        try
+        {
+            return await FetchStringWithRetryAsync(url, ct).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
     private async Task<JsonDocument> FetchJsonDocumentWithRetryAsync(string url, CancellationToken ct)
     {
         Exception? lastEx = null;
@@ -551,6 +844,9 @@ public sealed partial class CDragonSyncService
 
     [GeneratedRegex(@"^TFTSet(\d+)$", RegexOptions.IgnoreCase)]
     private static partial Regex SetKeyNumberRegex();
+
+    [GeneratedRegex(@"(?:^DA_(\d+)_|[A-Za-z](\d+)(?:_|$)|^TFT(\d+)_)")]
+    private static partial Regex SetNumberInIdRegex();
 
     [GeneratedRegex(@"<\s*br\s*/?\s*>", RegexOptions.IgnoreCase)]
     private static partial Regex BreakTagRegex();

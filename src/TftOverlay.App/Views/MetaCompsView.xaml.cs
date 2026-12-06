@@ -564,7 +564,7 @@ public partial class MetaCompsView : UserControl
 
         if (string.IsNullOrWhiteSpace(code))
         {
-            ToastRequested?.Invoke("Đội hình này chưa có mã Team Planner hợp lệ.");
+            ToastRequested?.Invoke($"Set {_state.Catalog.SetNumber} chưa có mã Team Planner từ Riot.");
             return;
         }
 

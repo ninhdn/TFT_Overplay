@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Threading;
 using TftOverlay.App.Helpers;
 using TftOverlay.App.ViewModels;
 using TftOverlay.Core.Models;
@@ -12,6 +13,7 @@ public partial class SettingsView : UserControl
 {
     private OverlayAppState? _state;
     private CancellationTokenSource? _activeCts;
+    private readonly DispatcherTimer _saveDebounceTimer = new() { Interval = TimeSpan.FromMilliseconds(350) };
     private bool _suppressUiEvents;
     private bool _syncingKeyBoxes;
 
@@ -22,6 +24,11 @@ public partial class SettingsView : UserControl
     public SettingsView()
     {
         InitializeComponent();
+        _saveDebounceTimer.Tick += async (_, _) =>
+        {
+            _saveDebounceTimer.Stop();
+            await SaveCurrentSettingsAsync();
+        };
     }
 
     public void BindState(OverlayAppState state)
@@ -66,13 +73,16 @@ public partial class SettingsView : UserControl
 
         var sets = _state.Catalog.AvailableSets.Count > 0
             ? _state.Catalog.AvailableSets
-            : (_state.Catalog.SetNumber > 0 ? [_state.Catalog.SetNumber] : new List<int> { 18, 17 });
+            : (_state.Catalog.SetNumber > 0 ? [_state.Catalog.SetNumber] : new List<int> { 19, 18 });
+
+        var comboItems = new List<ComboItem> { new(0, "Mới nhất (Tự động)") };
+        comboItems.AddRange(sets.Select(s => new ComboItem(s, $"Set {s}")));
 
         _suppressUiEvents = true;
-        SetCombo.ItemsSource = sets.Select(s => new ComboItem(s, $"Set {s}")).ToList();
+        SetCombo.ItemsSource = comboItems;
         SetCombo.DisplayMemberPath = "Label";
         SetCombo.SelectedValuePath = "Value";
-        SetCombo.SelectedValue = _state.Catalog.SetNumber > 0 ? _state.Catalog.SetNumber : sets[0];
+        SetCombo.SelectedValue = 0;
         _suppressUiEvents = false;
 
         if (_state.Catalog.SetNumber > 0)
@@ -106,7 +116,7 @@ public partial class SettingsView : UserControl
     {
         if (_state == null || _activeCts != null) return;
 
-        int? selectedSet = SetCombo.SelectedValue is int s ? s : null;
+        int? selectedSet = SetCombo.SelectedValue is int s && s > 0 ? s : 0;
         await RunBusyTaskAsync(async (progress, ct) =>
         {
             await _state.SyncCDragonAsync(selectedSet, progress, ct);
@@ -149,9 +159,10 @@ public partial class SettingsView : UserControl
             await _state.CrawlRiotMetaAsync(progress, ct);
             Dispatcher.Invoke(() =>
             {
+                RefreshCatalogStatus();
                 RefreshMemoryStat();
                 DataUpdated?.Invoke();
-                ToastRequested?.Invoke($"Đã cập nhật {_state.Snapshot.Comps.Count} đội hình Meta từ {_state.Settings.Region}");
+                ToastRequested?.Invoke($"Đã cập nhật {_state.Snapshot.Comps.Count} đội hình Set {_state.Catalog.SetNumber} từ {_state.Settings.Region}");
             });
         });
     }
@@ -226,24 +237,24 @@ public partial class SettingsView : UserControl
         }
     }
 
-    private async void ApiKeyBox_Changed(object sender, RoutedEventArgs e)
+    private void ApiKeyBox_Changed(object sender, RoutedEventArgs e)
     {
         if (_suppressUiEvents || _syncingKeyBoxes || _state == null) return;
         _syncingKeyBoxes = true;
         ApiKeyTextBox.Text = ApiKeyPasswordBox.Password;
         _syncingKeyBoxes = false;
         _state.Settings.RiotApiKey = ApiKeyPasswordBox.Password.Trim();
-        await SaveCurrentSettingsAsync();
+        ScheduleDebouncedSave();
     }
 
-    private async void ApiKeyTextBox_Changed(object sender, TextChangedEventArgs e)
+    private void ApiKeyTextBox_Changed(object sender, TextChangedEventArgs e)
     {
         if (_suppressUiEvents || _syncingKeyBoxes || _state == null) return;
         _syncingKeyBoxes = true;
         ApiKeyPasswordBox.Password = ApiKeyTextBox.Text;
         _syncingKeyBoxes = false;
         _state.Settings.RiotApiKey = ApiKeyTextBox.Text.Trim();
-        await SaveCurrentSettingsAsync();
+        ScheduleDebouncedSave();
     }
 
     private async void RegionCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -256,13 +267,13 @@ public partial class SettingsView : UserControl
         }
     }
 
-    private async void SampleSlider_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
+    private void SampleSlider_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
     {
         if (_suppressUiEvents || _state == null) return;
         var val = (int)SampleSlider.Value;
         SampleCountLabel.Text = $"Số trận: {val}";
         _state.Settings.MatchSampleSize = val;
-        await SaveCurrentSettingsAsync();
+        ScheduleDebouncedSave();
     }
 
     private async void HotkeyCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -287,13 +298,19 @@ public partial class SettingsView : UserControl
         }
     }
 
-    private async void OpacitySlider_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
+    private void OpacitySlider_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
     {
         if (_suppressUiEvents || _state == null) return;
         _state.Settings.OverlayOpacity = OpacitySlider.Value;
         OpacityLabel.Text = $"Độ đậm cửa sổ: {(int)Math.Round(OpacitySlider.Value * 100)}%";
         OverlaySettingsChanged?.Invoke();
-        await SaveCurrentSettingsAsync();
+        ScheduleDebouncedSave();
+    }
+
+    private void ScheduleDebouncedSave()
+    {
+        _saveDebounceTimer.Stop();
+        _saveDebounceTimer.Start();
     }
 
     private async void AlwaysOnTopCheck_Changed(object sender, RoutedEventArgs e)

@@ -184,6 +184,64 @@ public sealed class MetaClusteringTests
         }
     }
 
+    [Fact]
+    public void BuildMetaSnapshot_Set19DaFormat_ResolvesTraitsFromBoardAndNormalizesItems()
+    {
+        var catalog = new StaticCatalog
+        {
+            SetNumber = 19,
+            PatchVersion = "16.23.1",
+            Champions =
+            [
+                new ChampionInfo { ApiName = "DA_Swain19", Name = "Swain", Cost = 4, Traits = [] },
+                new ChampionInfo { ApiName = "DA_Vayne19", Name = "Vayne", Cost = 4, Traits = [] },
+                new ChampionInfo { ApiName = "DA_Vladimir19", Name = "Vladimir", Cost = 2, Traits = [] },
+                new ChampionInfo { ApiName = "DA_Pyke19", Name = "Pyke", Cost = 2, Traits = [] }
+            ],
+            Traits =
+            [
+                new TraitInfo { ApiName = "DA_Arcanist19", Name = "Pháp Sư" },
+                new TraitInfo { ApiName = "DA_Renegade19", Name = "Nổi Loạn" }
+            ],
+            CompletedItems =
+            [
+                new ItemInfo { ApiName = "DA_InfinityEdge", Name = "Vô Cực Kiếm" },
+                new ItemInfo { ApiName = "DA_KrakensFury", Name = "Thịnh Nộ Thủy Quái" },
+                new ItemInfo { ApiName = "DA_Evenshroud", Name = "Giáp Vai Nguyệt Thần" }
+            ]
+        };
+
+        var matches = Enumerable.Range(1, 3).Select(i => new MatchDto
+        {
+            Metadata = new MatchMetadataDto { MatchId = $"VN2_{i}" },
+            Info = new MatchInfoDto
+            {
+                QueueId = 1100,
+                TftSetNumber = 19,
+                GameDatetime = 1796556699942L,
+                Participants =
+                [
+                    MakeBoard(1, 8,
+                        [
+                            ("DA_Vayne19", 2, ["DA_InfinityEdge", "DA_KrakensFury"]),
+                            ("DA_Swain19", 2, ["DA_Evenshroud"]),
+                            ("DA_Vladimir19", 2, []),
+                            ("DA_Pyke19", 2, [])
+                        ],
+                        [("DA_Arcanist19", 4, 2), ("DA_Renegade19", 2, 1)])
+                ]
+            }
+        }).ToList();
+
+        var snap = MetaClusteringService.BuildMetaSnapshot(matches, catalog, "VN2");
+
+        var comp = Assert.Single(snap.Comps);
+        Assert.NotNull(snap.LatestMatchUtc);
+        Assert.Contains(comp.ActiveTraits, t => t.TraitName == "Pháp Sư" && t.Count == 4);
+        Assert.Contains(comp.Units.First(u => u.ChampionApiName == "DA_Vayne19").RecommendedItems, i => i == "DA_InfinityEdge");
+        Assert.StartsWith("Pháp Sư", comp.Name);
+    }
+
     private static ParticipantDto MakeBoard(
         int placement,
         int level,

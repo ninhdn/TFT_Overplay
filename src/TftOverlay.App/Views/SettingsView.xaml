@@ -90,8 +90,8 @@
                         <TextBlock Text="Server:" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" Margin="0,0,6,0" FontSize="11.5"/>
                         <ComboBox x:Name="RegionCombo" Grid.Column="1" FontSize="11.5" Margin="0,0,10,0" SelectionChanged="RegionCombo_SelectionChanged"/>
 
-                        <TextBlock x:Name="SampleCountLabel" Grid.Column="2" Text="Số trận: 120" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" Margin="0,0,6,0" FontSize="11.5"/>
-                        <Slider x:Name="SampleSlider" Grid.Column="3" Minimum="30" Maximum="300" TickFrequency="30" IsSnapToTickEnabled="True" VerticalAlignment="Center" ValueChanged="SampleSlider_ValueChanged"/>
+                        <TextBlock x:Name="SampleCountLabel" Grid.Column="2" Text="Số trận: 45" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" Margin="0,0,6,0" FontSize="11.5"/>
+                        <Slider x:Name="SampleSlider" Grid.Column="3" Minimum="20" Maximum="180" TickFrequency="20" IsSnapToTickEnabled="False" VerticalAlignment="Center" ValueChanged="SampleSlider_ValueChanged"/>
                     </Grid>
 
                     <WrapPanel Margin="0,0,0,6">

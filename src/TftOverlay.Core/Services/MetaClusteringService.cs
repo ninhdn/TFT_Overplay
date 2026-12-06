@@ -1,15 +1,17 @@
+using System.Text.RegularExpressions;
 using TftOverlay.Core.Models;
 
 namespace TftOverlay.Core.Services;
 
-public static class MetaClusteringService
+public static partial class MetaClusteringService
 {
     private const double SimilarityThreshold = 0.42;
 
     private static readonly HashSet<string> TankItemKeywords = new(StringComparer.OrdinalIgnoreCase)
     {
-        "Warmogs", "DragonsClaw", "Bramble", "Gargoyle", "Redemption", "Sunfire",
-        "FrozenHeart", "Steadfast", "Evenshroud", "IonicSpark", "Crownguard", "AdaptiveHelm"
+        "Warmogs", "DragonsClaw", "Bramble", "Gargoyle", "Redemption", "SpiritVisage",
+        "Sunfire", "FrozenHeart", "ProtectorsVow", "Steadfast", "Evenshroud", "IonicSpark",
+        "Crownguard", "AdaptiveHelm", "Aegis"
     };
 
     private static readonly HashSet<string> CarryItemKeywords = new(StringComparer.OrdinalIgnoreCase)
@@ -17,18 +19,30 @@ public static class MetaClusteringService
         "InfinityEdge", "Guinsoos", "LastWhisper", "GiantSlayer", "Bloodthirster",
         "Rabadons", "JeweledGauntlet", "SpearOfShojin", "BlueBuff", "Nashors",
         "HextechGunblade", "Archangels", "Deathblade", "RedBuff", "HandOfJustice",
-        "TitansResolve", "SteraksGage", "EdgeOfNight", "Guardbreaker", "Morellonomicon", "Runaans"
+        "TitansResolve", "SteraksGage", "EdgeOfNight", "Guardbreaker", "StrikersFlail",
+        "Morellonomicon", "Runaans", "KrakensFury", "VoidStaff", "Quicksilver"
     };
 
     public static MetaSnapshot BuildMetaSnapshot(
         IReadOnlyList<MatchDto> matches,
         StaticCatalog catalog,
-        string region)
+        string region,
+        DateTimeOffset? latestMatchUtc = null)
     {
         var allBoards = matches
             .SelectMany(m => m.Info.Participants)
             .Where(p => p.Units.Count >= 4 && p.Placement is >= 1 and <= 8)
             .ToList();
+
+        if (latestMatchUtc is null && matches.Count > 0)
+        {
+            var maxMs = matches.Max(m => m.Info.GameDatetime);
+            if (maxMs > 0) latestMatchUtc = DateTimeOffset.FromUnixTimeMilliseconds(maxMs);
+        }
+
+        var freshnessSuffix = latestMatchUtc.HasValue
+            ? $" • mới nhất {latestMatchUtc.Value.ToLocalTime():HH:mm dd/MM}"
+            : string.Empty;
 
         if (allBoards.Count == 0)
         {
@@ -39,15 +53,22 @@ public static class MetaClusteringService
                 Region = region,
                 SampleMatchCount = matches.Count,
                 GeneratedAtUtc = DateTimeOffset.UtcNow,
-                Source = $"Riot API ({region})",
+                LatestMatchUtc = latestMatchUtc,
+                Source = $"Riot API ({region}{freshnessSuffix})",
                 Comps = []
             };
         }
 
         var champByApi = catalog.Champions.ToDictionary(c => c.ApiName, c => c, StringComparer.OrdinalIgnoreCase);
-        var validItemApis = catalog.CompletedItems
-            .Select(i => i.ApiName)
-            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var traitByApi = catalog.Traits.ToDictionary(t => t.ApiName, t => t, StringComparer.OrdinalIgnoreCase);
+
+        var itemLookup = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var it in catalog.CompletedItems)
+        {
+            itemLookup[it.ApiName] = it.ApiName;
+            var shortKey = StripItemPrefix(it.ApiName);
+            itemLookup.TryAdd(shortKey, it.ApiName);
+        }
 
         var clusters = new List<ClusterBucket>();
 
@@ -83,14 +104,13 @@ public static class MetaClusteringService
 
         foreach (var cluster in clusters.Where(c => c.Boards.Count >= minSamples))
         {
-            var comp = BuildCompFromCluster(cluster, allBoards.Count, catalog, champByApi, validItemApis, region);
+            var comp = BuildCompFromCluster(cluster, allBoards.Count, catalog, champByApi, traitByApi, itemLookup, region);
             if (comp.Units.Count >= 4)
             {
                 comps.Add(comp);
             }
         }
 
-        // Deduplicate very similar resulting comp names by keeping higher sample count
         comps = comps
             .OrderBy(c => TierRank(c.Tier))
             .ThenBy(c => c.AvgPlacement)
@@ -105,9 +125,31 @@ public static class MetaClusteringService
             Region = region,
             SampleMatchCount = matches.Count,
             GeneratedAtUtc = DateTimeOffset.UtcNow,
-            Source = $"Riot API ({region})",
+            LatestMatchUtc = latestMatchUtc,
+            Source = $"Riot API ({region} • {matches.Count} trận{freshnessSuffix})",
             Comps = comps
         };
+    }
+
+    private static string StripItemPrefix(string apiName)
+    {
+        if (apiName.StartsWith("TFT_Item_", StringComparison.OrdinalIgnoreCase))
+        {
+            return apiName["TFT_Item_".Length..];
+        }
+        if (apiName.StartsWith("DA_", StringComparison.OrdinalIgnoreCase))
+        {
+            return apiName["DA_".Length..];
+        }
+        return apiName;
+    }
+
+    private static string? ResolveItemApi(string rawItem, Dictionary<string, string> itemLookup)
+    {
+        if (string.IsNullOrWhiteSpace(rawItem)) return null;
+        if (itemLookup.TryGetValue(rawItem, out var exact)) return exact;
+        var stripped = StripItemPrefix(rawItem);
+        return itemLookup.TryGetValue(stripped, out var mapped) ? mapped : null;
     }
 
     private static Dictionary<string, double> BuildBoardVector(
@@ -170,7 +212,8 @@ public static class MetaClusteringService
         int totalBoards,
         StaticCatalog catalog,
         Dictionary<string, ChampionInfo> champByApi,
-        HashSet<string> validItemApis,
+        Dictionary<string, TraitInfo> traitByApi,
+        Dictionary<string, string> itemLookup,
         string region)
     {
         var count = cluster.Boards.Count;
@@ -208,9 +251,10 @@ public static class MetaClusteringService
 
                 foreach (var it in u.ItemNames)
                 {
-                    if (validItemApis.Contains(it))
+                    var resolved = ResolveItemApi(it, itemLookup);
+                    if (resolved != null)
                     {
-                        agg.ItemCounts[it] = agg.ItemCounts.GetValueOrDefault(it) + 1;
+                        agg.ItemCounts[resolved] = agg.ItemCounts.GetValueOrDefault(resolved) + 1;
                     }
                 }
             }
@@ -233,7 +277,6 @@ public static class MetaClusteringService
                 .ToList();
         }
 
-        // Identify primary carry and primary tank
         var scoredForCarry = chosenAggs
             .Select(u =>
             {
@@ -242,7 +285,7 @@ public static class MetaClusteringService
                 var threeStarRate = (double)u.ThreeStarCount / Math.Max(1, u.Appearances);
                 var tankBias = u.ItemCounts.Keys.Count(IsTankItem) > u.ItemCounts.Keys.Count(IsCarryItem) ? -1.2 : 0.0;
                 var score = avgItems * 2.2 + (cost >= 4 ? 1.4 : 0) + threeStarRate * 2.0 + tankBias;
-                return (Agg: u, Score: score, AvgItems: avgItems, Cost: cost, ThreeStarRate: threeStarRate);
+                return (Agg: u, Score: score);
             })
             .OrderByDescending(x => x.Score)
             .ToList();
@@ -280,6 +323,10 @@ public static class MetaClusteringService
         AssignDefaultHexPositions(compUnits, champByApi);
 
         var activeTraits = ComputeActiveTraits(compUnits, catalog);
+        if (activeTraits.Count == 0)
+        {
+            activeTraits = AggregateTraitsFromBoards(cluster.Boards, traitByApi);
+        }
 
         var carryCost = mainCarry != null && champByApi.TryGetValue(mainCarry.ApiName, out var cInfo) ? cInfo.Cost : 4;
         var carryStars = compUnits.FirstOrDefault(u => u.IsCarry)?.TargetStars ?? 2;
@@ -300,7 +347,10 @@ public static class MetaClusteringService
         var carryDisplayName = mainCarry != null && champByApi.TryGetValue(mainCarry.ApiName, out var carryInfo)
             ? carryInfo.Name
             : (mainCarry?.ApiName ?? "Flex");
-        var topTraitName = activeTraits.FirstOrDefault(t => t.ActiveMinUnits >= 2)?.TraitName
+
+        // Prefer multi-unit synergy trait over 1-unit unique trait for readable comp title
+        var topTraitName = activeTraits.FirstOrDefault(t => t.Count >= 2 && t.ActiveMinUnits >= 2)?.TraitName
+            ?? activeTraits.FirstOrDefault(t => t.ActiveMinUnits >= 2)?.TraitName
             ?? activeTraits.FirstOrDefault()?.TraitName
             ?? string.Empty;
 
@@ -327,6 +377,57 @@ public static class MetaClusteringService
             IsCustom = false,
             IsPinned = false
         };
+    }
+
+    private static List<CompTraitSummary> AggregateTraitsFromBoards(
+        List<ParticipantDto> boards,
+        Dictionary<string, TraitInfo> traitByApi)
+    {
+        var agg = new Dictionary<string, (int Appearances, int TotalUnits, int MaxTier, int MaxStyle)>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var b in boards)
+        {
+            foreach (var tr in b.Traits.Where(t => t.TierCurrent > 0 && !string.IsNullOrWhiteSpace(t.Name)))
+            {
+                var cur = agg.GetValueOrDefault(tr.Name);
+                agg[tr.Name] = (
+                    cur.Appearances + 1,
+                    cur.TotalUnits + tr.NumUnits,
+                    Math.Max(cur.MaxTier, tr.TierCurrent),
+                    Math.Max(cur.MaxStyle, tr.Style));
+            }
+        }
+
+        var minApps = Math.Max(1, boards.Count * 0.40);
+        return agg
+            .Where(kv => kv.Value.Appearances >= minApps)
+            .Select(kv =>
+            {
+                var avgUnits = Math.Max(1, (int)Math.Round((double)kv.Value.TotalUnits / kv.Value.Appearances));
+                var displayName = traitByApi.TryGetValue(kv.Key, out var info)
+                    ? info.Name
+                    : CleanFallbackTraitName(kv.Key);
+                return new CompTraitSummary
+                {
+                    TraitName = displayName,
+                    Count = avgUnits,
+                    ActiveMinUnits = avgUnits,
+                    Style = kv.Value.MaxStyle > 0 ? kv.Value.MaxStyle : kv.Value.MaxTier
+                };
+            })
+            .OrderByDescending(s => s.Count >= 2)
+            .ThenByDescending(s => s.Count)
+            .ThenByDescending(s => s.Style)
+            .Take(7)
+            .ToList();
+    }
+
+    private static string CleanFallbackTraitName(string apiName)
+    {
+        var s = apiName;
+        if (s.StartsWith("DA_", StringComparison.OrdinalIgnoreCase)) s = s[3..];
+        s = TraitSuffixRegex().Replace(s, "");
+        return s.Replace('_', ' ').Trim();
     }
 
     public static List<CompTraitSummary> ComputeActiveTraits(
@@ -478,4 +579,7 @@ public static class MetaClusteringService
 
         public UnitAgg(string apiName) => ApiName = apiName;
     }
+
+    [GeneratedRegex(@"(\d+|_UniqueTrait)$", RegexOptions.IgnoreCase)]
+    private static partial Regex TraitSuffixRegex();
 }

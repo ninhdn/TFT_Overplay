@@ -145,7 +145,7 @@ public sealed class StarterMetaGeneratorAndStorageTests
 
             var loaded = store.Load();
             Assert.Equal("VN2", loaded.Region);
-            Assert.Equal(300, loaded.MatchSampleSize);
+            Assert.Equal(200, loaded.MatchSampleSize);
             Assert.Equal(0.50, loaded.OverlayOpacity);
 
             // Corrupt file should fall back cleanly to defaults without throwing
@@ -194,6 +194,145 @@ public sealed class StarterMetaGeneratorAndStorageTests
             var snap2 = await crawler.CrawlAndBuildMetaAsync("VN2", "DUMMY-KEY", catalog, targetMatchCount: 10);
             Assert.Equal(3, handler.MatchDetailCalls);
             Assert.Single(snap2.Comps);
+        }
+        finally
+        {
+            if (Directory.Exists(tempDir)) Directory.Delete(tempDir, recursive: true);
+        }
+    }
+
+    [Fact]
+    public async Task Storage_ConcurrentSaveAtomic_NeverThrowsAccessDeniedOrLeavesTempFiles()
+    {
+        var tempDir = Path.Combine(Path.GetTempPath(), $"tft-concurrent-test-{Guid.NewGuid():N}");
+        try
+        {
+            var paths = new AppPaths(tempDir);
+            var store = new SettingsStore(paths);
+
+            var tasks = Enumerable.Range(0, 20).Select(i => Task.Run(async () =>
+            {
+                var s = new AppSettings { OverlayOpacity = 0.5 + (i % 5) * 0.1, MatchSampleSize = 40 + i };
+                await store.SaveAsync(s);
+            }));
+
+            await Task.WhenAll(tasks);
+
+            var loaded = await store.LoadAsync();
+            Assert.InRange(loaded.MatchSampleSize, 40, 60);
+            var tmpFiles = Directory.GetFiles(tempDir, "*.tmp");
+            Assert.Empty(tmpFiles);
+        }
+        finally
+        {
+            if (Directory.Exists(tempDir)) Directory.Delete(tempDir, recursive: true);
+        }
+    }
+
+    [Fact]
+    public void StarterMetaGenerator_GeneratesCompsWhenChampionTraitsAreEmpty()
+    {
+        var catalog = new StaticCatalog
+        {
+            SetNumber = 19,
+            PatchVersion = "16.23.1",
+            Champions = Enumerable.Range(1, 16).Select(i => new ChampionInfo
+            {
+                ApiName = $"DA_Unit{i}",
+                Name = $"Tướng {i}",
+                Cost = ((i - 1) % 5) + 1,
+                Traits = []
+            }).ToList(),
+            CompletedItems =
+            [
+                new ItemInfo { ApiName = "DA_InfinityEdge", Name = "Vô Cực Kiếm" },
+                new ItemInfo { ApiName = "DA_WarmogsArmor", Name = "Giáp Máu" },
+                new ItemInfo { ApiName = "DA_RabadonsDeathcap", Name = "Mũ Phù Thủy" }
+            ]
+        };
+
+        var snap = StarterMetaGenerator.Generate(catalog);
+        Assert.True(snap.Comps.Count >= 2);
+        Assert.All(snap.Comps, c => Assert.True(c.Units.Count >= 4));
+    }
+
+    private sealed class DiamondFallbackHandler : HttpMessageHandler
+    {
+        public bool DiamondCalled { get; private set; }
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            var uri = request.RequestUri!.AbsoluteUri;
+            if (uri.Contains("/challenger") || uri.Contains("/grandmaster") || uri.Contains("/master"))
+            {
+                return Task.FromResult(JsonOk(new LeagueListDto { Entries = [] }));
+            }
+            if (uri.Contains("/entries/DIAMOND/I"))
+            {
+                DiamondCalled = true;
+                return Task.FromResult(JsonOk(new List<LeagueEntryDto> { new() { Puuid = "D_PUUID", LeaguePoints = 85 } }));
+            }
+            if (uri.Contains("/ids"))
+            {
+                return Task.FromResult(JsonOk(new List<string> { "VN2_D1" }));
+            }
+            if (uri.Contains("/matches/VN2_D1"))
+            {
+                var match = new MatchDto
+                {
+                    Metadata = new MatchMetadataDto { MatchId = "VN2_D1" },
+                    Info = new MatchInfoDto
+                    {
+                        QueueId = 1100,
+                        TftSetNumber = 19,
+                        GameDatetime = 1796556699942L,
+                        Participants =
+                        [
+                            new ParticipantDto
+                            {
+                                Placement = 1,
+                                Level = 8,
+                                Units =
+                                [
+                                    new UnitDto { CharacterId = "C_A", Tier = 2, ItemNames = ["DA_InfinityEdge"] },
+                                    new UnitDto { CharacterId = "C_B", Tier = 2, ItemNames = [] },
+                                    new UnitDto { CharacterId = "C_C", Tier = 2, ItemNames = [] },
+                                    new UnitDto { CharacterId = "C_D", Tier = 2, ItemNames = [] }
+                                ],
+                                Traits = [new TraitDto { Name = "DA_Arcanist19", NumUnits = 4, TierCurrent = 2 }]
+                            }
+                        ]
+                    }
+                };
+                return Task.FromResult(JsonOk(match));
+            }
+
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotFound));
+        }
+
+        private static HttpResponseMessage JsonOk<T>(T obj) => new(HttpStatusCode.OK)
+        {
+            Content = new StringContent(JsonSerializer.Serialize(obj, JsonFileStore.DefaultOptions))
+        };
+    }
+
+    [Fact]
+    public async Task MetaCrawlerService_FallsBackToDiamondWhenHighTiersEmpty()
+    {
+        var tempDir = Path.Combine(Path.GetTempPath(), $"tft-diamond-test-{Guid.NewGuid():N}");
+        try
+        {
+            var paths = new AppPaths(tempDir);
+            var handler = new DiamondFallbackHandler();
+            using var http = new HttpClient(handler);
+            var limiter = new RiotRateLimiter(utcNow: () => DateTimeOffset.UtcNow, delayAsync: (_, _) => Task.CompletedTask);
+            var crawler = new MetaCrawlerService(new RiotApiClient(http, limiter), paths);
+
+            var raw = await crawler.CrawlRankedMatchesAsync("VN2", "DUMMY-KEY", preferredSetNumber: 18, targetMatchCount: 10);
+
+            Assert.True(handler.DiamondCalled);
+            Assert.Equal(19, raw.DetectedSetNumber);
+            Assert.Single(raw.Matches);
         }
         finally
         {

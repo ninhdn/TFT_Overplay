@@ -17,6 +17,7 @@ public partial class MainWindow : Window
     private TrayIconManager? _tray;
     private HwndSource? _hwndSource;
     private readonly DispatcherTimer _toastTimer = new() { Interval = TimeSpan.FromSeconds(2.6) };
+    private readonly DispatcherTimer _saveDebounceTimer = new() { Interval = TimeSpan.FromMilliseconds(350) };
     private bool _suppressOpacitySlider;
     private bool _isExiting;
 
@@ -28,6 +29,12 @@ public partial class MainWindow : Window
         {
             _toastTimer.Stop();
             ToastBanner.Visibility = Visibility.Collapsed;
+        };
+
+        _saveDebounceTimer.Tick += async (_, _) =>
+        {
+            _saveDebounceTimer.Stop();
+            await _state.SettingsStore.SaveAsync(_state.Settings);
         };
 
         MetaView.ToastRequested += ShowToast;
@@ -208,12 +215,13 @@ public partial class MainWindow : Window
         }
     }
 
-    private async void QuickOpacitySlider_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
+    private void QuickOpacitySlider_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
     {
         if (!IsLoaded || _suppressOpacitySlider) return;
         _state.Settings.OverlayOpacity = QuickOpacitySlider.Value;
         Win32Interop.SetWindowOpacity(this, _state.Settings.OverlayOpacity);
-        await _state.SettingsStore.SaveAsync(_state.Settings);
+        _saveDebounceTimer.Stop();
+        _saveDebounceTimer.Start();
     }
 
     private async void PinTopmostBtn_Click(object sender, RoutedEventArgs e)

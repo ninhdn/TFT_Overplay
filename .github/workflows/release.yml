@@ -24,7 +24,7 @@ jobs:
       - name: Restore & Run Unit Tests
         run: |
           dotnet restore TftOverlay.slnx
-          dotnet test TftOverlay.slnx -c Release --filter "FullyQualifiedName!~SyncAsync_LiveCDragon" --verbosity normal
+          dotnet test TftOverlay.slnx -c Release --filter "FullyQualifiedName!~SyncAsync_Live" --verbosity normal
 
       - name: Publish Single-File Win-x64 EXE
         run: |

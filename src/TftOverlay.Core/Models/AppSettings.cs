@@ -5,7 +5,7 @@ public sealed class AppSettings
     public string RiotApiKey { get; set; } = string.Empty;
     public string Region { get; set; } = "VN2";
     public int ActiveSetNumber { get; set; } = 0; // 0 = auto-detect latest
-    public int MatchSampleSize { get; set; } = 120; // 30..300
+    public int MatchSampleSize { get; set; } = 45; // 20..200 (<= 45 fits in 1 fast burst!)
     public string HotkeyModifiers { get; set; } = "Alt";
     public string HotkeyKey { get; set; } = "T";
     public double OverlayOpacity { get; set; } = 0.94;
@@ -30,7 +30,7 @@ public sealed class AppSettings
             Region = Region.ToUpperInvariant();
         }
 
-        MatchSampleSize = Math.Clamp(MatchSampleSize, 30, 300);
+        MatchSampleSize = Math.Clamp(MatchSampleSize, 20, 200);
         OverlayOpacity = Math.Clamp(OverlayOpacity, 0.50, 1.00);
         WindowWidth = double.IsNaN(WindowWidth) ? 430 : Math.Clamp(WindowWidth, 360, 900);
         WindowHeight = double.IsNaN(WindowHeight) ? 760 : Math.Clamp(WindowHeight, 520, 1400);

@@ -7,6 +7,7 @@ public sealed class MetaSnapshot
     public string Region { get; set; } = "VN2";
     public int SampleMatchCount { get; set; }
     public DateTimeOffset GeneratedAtUtc { get; set; }
+    public DateTimeOffset? LatestMatchUtc { get; set; }
     public string Source { get; set; } = "Starter";
     public List<MetaComp> Comps { get; set; } = [];
 }

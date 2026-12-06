@@ -112,23 +112,33 @@ public sealed class OverlayAppState : IDisposable
         IProgress<SyncProgress>? progress = null,
         CancellationToken ct = default)
     {
-        if (Catalog.SetNumber <= 0)
-        {
-            await SyncCDragonAsync(null, progress, ct).ConfigureAwait(false);
-        }
-
-        var snapshot = await MetaCrawler.CrawlAndBuildMetaAsync(
+        var raw = await MetaCrawler.CrawlRankedMatchesAsync(
             Settings.Region,
             Settings.RiotApiKey,
-            Catalog,
+            Catalog.SetNumber,
             Settings.MatchSampleSize,
             progress,
             ct).ConfigureAwait(false);
 
+        if (raw.Matches.Count == 0)
+        {
+            throw new InvalidOperationException(
+                $"Không tìm thấy trận Ranked TFT nào gần đây ở khu vực {Settings.Region}.");
+        }
+
+        if (Catalog.SetNumber <= 0 || raw.DetectedSetNumber != Catalog.SetNumber)
+        {
+            progress?.Report(new SyncProgress("SyncSet", 92, $"Phát hiện Set {raw.DetectedSetNumber} trên server — đang đồng bộ dữ liệu tĩnh..."));
+            await SyncCDragonAsync(raw.DetectedSetNumber, progress, ct).ConfigureAwait(false);
+        }
+
+        progress?.Report(new SyncProgress("Cluster", 95, $"Đang gom cụm {raw.Matches.Count} trận Set {Catalog.SetNumber}..."));
+        var snapshot = MetaClusteringService.BuildMetaSnapshot(raw.Matches, Catalog, Settings.Region, raw.LatestMatchUtc);
+
         if (snapshot.Comps.Count == 0)
         {
             throw new InvalidOperationException(
-                $"Không tìm thấy trận Ranked TFT nào thuộc Set {Catalog.SetNumber} trong mẫu trận vừa tải.");
+                $"Không đủ đội hình trùng khớp để gom cụm từ {raw.Matches.Count} trận. Hãy thử tăng số trận mẫu.");
         }
 
         foreach (var comp in snapshot.Comps)
@@ -138,6 +148,10 @@ public sealed class OverlayAppState : IDisposable
 
         Snapshot = snapshot;
         await JsonFileStore.SaveAtomicAsync(Paths.GetMetaSnapshotPath(Catalog.SetNumber), Snapshot, ct)
+            .ConfigureAwait(false);
+
+        await IconCache.PrefetchScopedIconsAsync(Catalog, Snapshot, progress, ct).ConfigureAwait(false);
+        await JsonFileStore.SaveAtomicAsync(Paths.GetStaticCatalogPath(Catalog.SetNumber), Catalog, ct)
             .ConfigureAwait(false);
     }
 

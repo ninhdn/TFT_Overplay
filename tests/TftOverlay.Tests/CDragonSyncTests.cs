@@ -182,6 +182,88 @@ public sealed class CDragonSyncTests
     }
 
     [Fact]
+    public void ParseDDragonCatalog_ParsesSet19ChampionsTraitsAndCraftableRecipes()
+    {
+        const string ddChamp = """
+        {
+          "data": {
+            "DA_19_Ahri": { "id": "DA_19_Ahri", "name": "Ahri", "cost": 4, "image": { "icon": "DA_19_Ahri.png", "full": "DA_19_Ahri_Splash.png" } },
+            "DA_Swain19": { "id": "DA_Swain19", "name": "Swain", "cost": 4, "image": { "icon": "DA_Swain19.png", "full": "DA_Swain19_Splash.png" } }
+          }
+        }
+        """;
+        const string ddTrait = """
+        {
+          "data": {
+            "DA_Arcanist19": { "id": "DA_Arcanist19", "name": "Pháp Sư", "image": { "full": "DA_Arcanist19.png" } }
+          }
+        }
+        """;
+        const string ddItem = """
+        {
+          "data": {
+            "DA_Component_BFSword": { "id": "DA_Component_BFSword", "name": "Kiếm B.F.", "image": { "full": "DA_Component_BFSword.png" } },
+            "DA_Component_RecurveBow": { "id": "DA_Component_RecurveBow", "name": "Cung Gỗ", "image": { "full": "DA_Component_RecurveBow.png" } },
+            "DA_Component_NegatronCloak": { "id": "DA_Component_NegatronCloak", "name": "Áo Choàng Bạc", "image": { "full": "DA_Component_NegatronCloak.png" } },
+            "DA_Component_SparringGloves": { "id": "DA_Component_SparringGloves", "name": "Găng Đấu Tập", "image": { "full": "DA_Component_SparringGloves.png" } },
+            "DA_InfinityEdge": { "id": "DA_InfinityEdge", "name": "Vô Cực Kiếm", "image": { "full": "DA_InfinityEdge.png" } },
+            "DA_KrakensFury": { "id": "DA_KrakensFury", "name": "Thịnh Nộ Thủy Quái", "image": { "full": "DA_KrakensFury.png" } },
+            "DA_Arcanist19_Emblem": { "id": "DA_Arcanist19_Emblem", "name": "Ấn Pháp Sư", "image": { "full": "DA_Arcanist19_Emblem.png" } }
+          }
+        }
+        """;
+
+        var catalog = CDragonSyncService.ParseDDragonCatalog(ddChamp, ddTrait, ddItem, SampleTeamPlannerJson, "16.23.1");
+
+        Assert.Equal(19, catalog.SetNumber);
+        Assert.Equal(2, catalog.Champions.Count);
+        Assert.Equal("https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_19_Ahri.png", catalog.Champions[0].IconUrl);
+        Assert.Single(catalog.Traits);
+        Assert.Equal("Pháp Sư", catalog.Traits[0].Name);
+        Assert.Equal(4, catalog.BaseComponents.Count);
+        Assert.Contains(catalog.BaseComponents, b => b.ApiName == "TFT_Item_BFSword");
+
+        var ie = Assert.Single(catalog.CompletedItems, i => i.ApiName == "DA_InfinityEdge");
+        Assert.Equal(["TFT_Item_BFSword", "TFT_Item_SparringGloves"], ie.Composition);
+
+        var kraken = Assert.Single(catalog.CompletedItems, i => i.ApiName == "DA_KrakensFury");
+        Assert.Equal(["TFT_Item_RecurveBow", "TFT_Item_NegatronCloak"], kraken.Composition);
+
+        var emblem = Assert.Single(catalog.CompletedItems, i => i.ApiName == "DA_Arcanist19_Emblem");
+        Assert.True(emblem.IsEmblem);
+    }
+
+    [Fact]
+    public async Task SyncAsync_LiveDDragon_PullsLatestSetQuickly()
+    {
+        var tempDir = Path.Combine(Path.GetTempPath(), $"tft-ddragon-test-{Guid.NewGuid():N}");
+        try
+        {
+            var paths = new AppPaths(tempDir);
+            using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(25) };
+            var service = new CDragonSyncService(http, paths);
+
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            var catalog = await service.SyncAsync();
+            sw.Stop();
+
+            Assert.True(catalog.SetNumber >= 19, $"Expected Set >= 19, got {catalog.SetNumber}");
+            Assert.True(catalog.Champions.Count >= 80, $"Expected >= 80 champions, got {catalog.Champions.Count}");
+            Assert.Equal(10, catalog.BaseComponents.Count);
+            Assert.True(catalog.CompletedItems.Count(i => i.Composition.Count == 2) >= 39);
+            Assert.True(sw.Elapsed < TimeSpan.FromSeconds(10), $"Live DataDragon sync took too long: {sw.Elapsed}");
+            Assert.True(File.Exists(paths.GetStaticCatalogPath(catalog.SetNumber)));
+
+            var starter = StarterMetaGenerator.Generate(catalog);
+            Assert.True(starter.Comps.Count >= 4);
+        }
+        finally
+        {
+            if (Directory.Exists(tempDir)) Directory.Delete(tempDir, recursive: true);
+        }
+    }
+
+    [Fact]
     public async Task SyncAsync_LiveCDragon_PullsRealVietnameseCatalogAndSaves()
     {
         var tempDir = Path.Combine(Path.GetTempPath(), $"tft-cdragon-test-{Guid.NewGuid():N}");
@@ -191,9 +273,9 @@ public sealed class CDragonSyncTests
             using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(45) };
             var service = new CDragonSyncService(http, paths);
 
-            var catalog = await service.SyncAsync();
+            var catalog = await service.SyncAsync(preferredSetNumber: 18);
 
-            Assert.True(catalog.SetNumber >= 17);
+            Assert.Equal(18, catalog.SetNumber);
             Assert.True(catalog.Champions.Count >= 50, $"Expected >= 50 champions, got {catalog.Champions.Count}");
             Assert.Equal(10, catalog.BaseComponents.Count);
             Assert.True(catalog.CompletedItems.Count >= 40);
