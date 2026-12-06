@@ -1,0 +1,94 @@
+<Window x:Class="TftOverlay.App.Views.CompEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Chỉnh sửa Bài Tủ"
+        Width="420"
+        Height="580"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResize"
+        Background="{StaticResource BgWindowBrush}"
+        Foreground="{StaticResource TextPrimaryBrush}">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="Tạo / Sửa Bài Tủ Cá Nhân"
+                   FontSize="15"
+                   FontWeight="Bold"
+                   Foreground="{StaticResource AccentGoldBrush}"
+                   Margin="0,0,0,8"/>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="0,0,4,0">
+                <TextBlock Text="Nhập nhanh từ mã Team Planner (tùy chọn):" Foreground="{StaticResource TextMutedBrush}" FontSize="11.5" Margin="0,0,0,3"/>
+                <Grid Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="TeamCodeBox" Style="{StaticResource DarkTextBoxStyle}"/>
+                    <Button Grid.Column="1" Content="Giải mã" Style="{StaticResource FlatButtonStyle}" Margin="6,0,0,0" Click="DecodeCodeBtn_Click"/>
+                </Grid>
+
+                <TextBlock Text="Tên bài tủ:" Foreground="{StaticResource TextMutedBrush}" FontSize="11.5" Margin="0,0,0,3"/>
+                <TextBox x:Name="NameBox" Style="{StaticResource DarkTextBoxStyle}" Margin="0,0,0,8"/>
+
+                <Grid Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,6,0">
+                        <TextBlock Text="Tier:" Foreground="{StaticResource TextMutedBrush}" FontSize="11.5" Margin="0,0,0,3"/>
+                        <ComboBox x:Name="TierCombo" FontSize="12"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="6,0,0,0">
+                        <TextBlock Text="Lối chơi:" Foreground="{StaticResource TextMutedBrush}" FontSize="11.5" Margin="0,0,0,3"/>
+                        <ComboBox x:Name="PlaystyleCombo" FontSize="12"/>
+                    </StackPanel>
+                </Grid>
+
+                <TextBlock Text="Chọn tướng trong đội hình (tối đa 10):" Foreground="{StaticResource TextMutedBrush}" FontSize="11.5" Margin="0,0,0,4"/>
+                <Border Background="{StaticResource BgCardBrush}" BorderBrush="{StaticResource BorderBrushSubtle}" BorderThickness="1" CornerRadius="6" Padding="6" MaxHeight="165" Margin="0,0,0,8">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <WrapPanel x:Name="ChampsSelectPanel"/>
+                    </ScrollViewer>
+                </Border>
+
+                <Grid Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,6,0">
+                        <TextBlock Text="Chủ lực chính (Carry):" Foreground="{StaticResource TextMutedBrush}" FontSize="11.5" Margin="0,0,0,3"/>
+                        <ComboBox x:Name="CarryCombo" FontSize="12"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="6,0,0,0">
+                        <TextBlock Text="Đồ Carry (gợi ý tối đa 3):" Foreground="{StaticResource TextMutedBrush}" FontSize="11.5" Margin="0,0,0,3"/>
+                        <ComboBox x:Name="ItemPickerCombo" FontSize="12" SelectionChanged="ItemPickerCombo_SelectionChanged"/>
+                    </StackPanel>
+                </Grid>
+
+                <WrapPanel x:Name="SelectedCarryItemsPanel" Margin="0,0,0,8"/>
+
+                <TextBlock Text="Mốc lên cấp:" Foreground="{StaticResource TextMutedBrush}" FontSize="11.5" Margin="0,0,0,3"/>
+                <TextBox x:Name="LevelingBox" Style="{StaticResource DarkTextBoxStyle}" Margin="0,0,0,8"/>
+
+                <TextBlock Text="Ghi chú cá nhân:" Foreground="{StaticResource TextMutedBrush}" FontSize="11.5" Margin="0,0,0,3"/>
+                <TextBox x:Name="NotesBox" Style="{StaticResource DarkTextBoxStyle}" AcceptsReturn="True" Height="54" VerticalContentAlignment="Top"/>
+
+                <TextBlock x:Name="ValidationErrorText" Foreground="{StaticResource DangerRedBrush}" FontSize="11.5" Margin="0,6,0,0" TextWrapping="Wrap"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button Content="Hủy" Style="{StaticResource FlatButtonStyle}" Margin="0,0,8,0" Click="CancelBtn_Click"/>
+            <Button Content="Lưu Bài Tủ" Style="{StaticResource GoldButtonStyle}" Click="SaveBtn_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

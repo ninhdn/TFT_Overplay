@@ -1,0 +1,207 @@
+<UserControl x:Class="TftOverlay.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="0,0,2,8">
+            <!-- Section 1: CDragon Patch Sync -->
+            <Border Background="{StaticResource BgCardBrush}"
+                    BorderBrush="{StaticResource BorderBrushSubtle}"
+                    BorderThickness="1"
+                    CornerRadius="7"
+                    Padding="10"
+                    Margin="0,0,0,8">
+                <StackPanel>
+                    <TextBlock Text="DỮ LIỆU PATCH (COMMUNITYDRAGON — MIỄN PHÍ)"
+                               Foreground="{StaticResource AccentGoldBrush}"
+                               FontWeight="SemiBold"
+                               FontSize="11"/>
+                    <TextBlock x:Name="CatalogStatusText"
+                               Text="Chưa đồng bộ dữ liệu."
+                               Foreground="{StaticResource TextPrimaryBrush}"
+                               FontSize="11.5"
+                               Margin="0,5,0,8"
+                               TextWrapping="Wrap"/>
+
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Mùa (Set):" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" Margin="0,0,8,0" FontSize="12"/>
+                        <ComboBox x:Name="SetCombo" Grid.Column="1" FontSize="12" Margin="0,0,8,0"/>
+                        <Button x:Name="SyncPatchBtn"
+                                Grid.Column="2"
+                                Content="Đồng bộ Patch"
+                                Style="{StaticResource GoldButtonStyle}"
+                                Click="SyncPatchBtn_Click"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Section 2: Riot API Crawler -->
+            <Border Background="{StaticResource BgCardBrush}"
+                    BorderBrush="{StaticResource BorderBrushSubtle}"
+                    BorderThickness="1"
+                    CornerRadius="7"
+                    Padding="10"
+                    Margin="0,0,0,8">
+                <StackPanel>
+                    <TextBlock Text="CẬP NHẬT META TỪ RIOT API (THÁCH ĐẤU)"
+                               Foreground="{StaticResource AccentGoldBrush}"
+                               FontWeight="SemiBold"
+                               FontSize="11"/>
+
+                    <TextBlock Text="Riot API Key (chỉ lưu cục bộ trên máy bạn):"
+                               Foreground="{StaticResource TextMutedBrush}"
+                               FontSize="11"
+                               Margin="0,6,0,3"/>
+
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <PasswordBox x:Name="ApiKeyPasswordBox"
+                                     Style="{StaticResource DarkPasswordBoxStyle}"
+                                     PasswordChanged="ApiKeyBox_Changed"/>
+                        <TextBox x:Name="ApiKeyTextBox"
+                                 Style="{StaticResource DarkTextBoxStyle}"
+                                 Visibility="Collapsed"
+                                 TextChanged="ApiKeyTextBox_Changed"/>
+                        <Button x:Name="ToggleShowKeyBtn"
+                                Grid.Column="1"
+                                Content="Hiện"
+                                Style="{StaticResource FlatButtonStyle}"
+                                Margin="6,0,0,0"
+                                Padding="8,5"
+                                Click="ToggleShowKeyBtn_Click"/>
+                    </Grid>
+
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="95"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text="Server:" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" Margin="0,0,6,0" FontSize="11.5"/>
+                        <ComboBox x:Name="RegionCombo" Grid.Column="1" FontSize="11.5" Margin="0,0,10,0" SelectionChanged="RegionCombo_SelectionChanged"/>
+
+                        <TextBlock x:Name="SampleCountLabel" Grid.Column="2" Text="Số trận: 120" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" Margin="0,0,6,0" FontSize="11.5"/>
+                        <Slider x:Name="SampleSlider" Grid.Column="3" Minimum="30" Maximum="300" TickFrequency="30" IsSnapToTickEnabled="True" VerticalAlignment="Center" ValueChanged="SampleSlider_ValueChanged"/>
+                    </Grid>
+
+                    <WrapPanel Margin="0,0,0,6">
+                        <Button x:Name="TestKeyBtn"
+                                Content="Kiểm tra Key"
+                                Style="{StaticResource FlatButtonStyle}"
+                                Margin="0,0,6,4"
+                                Click="TestKeyBtn_Click"/>
+                        <Button x:Name="CrawlMetaBtn"
+                                Content="Cập nhật Meta ngay"
+                                Style="{StaticResource GoldButtonStyle}"
+                                Margin="0,0,6,4"
+                                Click="CrawlMetaBtn_Click"/>
+                        <Button x:Name="CancelTaskBtn"
+                                Content="Hủy"
+                                Style="{StaticResource FlatButtonStyle}"
+                                Foreground="{StaticResource DangerRedBrush}"
+                                Margin="0,0,0,4"
+                                Visibility="Collapsed"
+                                Click="CancelTaskBtn_Click"/>
+                    </WrapPanel>
+
+                    <ProgressBar x:Name="TaskProgressBar" Height="6" Minimum="0" Maximum="100" Margin="0,2,0,4" Visibility="Collapsed"/>
+                    <TextBlock x:Name="TaskStatusText"
+                               Foreground="{StaticResource TextMutedBrush}"
+                               FontSize="11"
+                               TextWrapping="Wrap"/>
+
+                    <Expander Header="Hướng dẫn lấy / làm mới Riot API Key (2 phút)"
+                              Foreground="{StaticResource AccentTealBrush}"
+                              FontSize="11.5"
+                              Margin="0,6,0,0">
+                        <TextBlock Foreground="{StaticResource TextMutedBrush}"
+                                   FontSize="11"
+                                   TextWrapping="Wrap"
+                                   Margin="0,4,0,0">
+                            1. Vào developer.riotgames.com và đăng nhập tài khoản Riot.&#x0a;
+                            2. Nhấn "Regenerate API Key" để lấy Development Key (hạn 24 giờ).&#x0a;
+                            3. Để dùng lâu dài: vào Register Product → Personal API Key và điền mô tả dự án cá nhân.&#x0a;
+                            4. Dán key mới (dạng RGAPI-...) vào ô trên rồi bấm "Kiểm tra Key".
+                        </TextBlock>
+                    </Expander>
+                </StackPanel>
+            </Border>
+
+            <!-- Section 3: Overlay & Performance -->
+            <Border Background="{StaticResource BgCardBrush}"
+                    BorderBrush="{StaticResource BorderBrushSubtle}"
+                    BorderThickness="1"
+                    CornerRadius="7"
+                    Padding="10">
+                <StackPanel>
+                    <TextBlock Text="CẤU HÌNH OVERLAY &amp; HIỆU NĂNG"
+                               Foreground="{StaticResource AccentGoldBrush}"
+                               FontWeight="SemiBold"
+                               FontSize="11"/>
+
+                    <Grid Margin="0,6,0,6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Phím tắt ẩn/hiện:" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" Margin="0,0,8,0" FontSize="11.5"/>
+                        <ComboBox x:Name="HotkeyCombo" Grid.Column="1" FontSize="11.5" SelectionChanged="HotkeyCombo_SelectionChanged"/>
+                    </Grid>
+
+                    <Grid Margin="0,2,0,6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="OpacityLabel" Text="Độ đậm cửa sổ: 94%" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" Margin="0,0,8,0" FontSize="11.5"/>
+                        <Slider x:Name="OpacitySlider" Grid.Column="1" Minimum="0.50" Maximum="1.00" TickFrequency="0.02" VerticalAlignment="Center" ValueChanged="OpacitySlider_ValueChanged"/>
+                    </Grid>
+
+                    <CheckBox x:Name="AlwaysOnTopCheck"
+                              Content="Luôn nổi trên game (Always-on-Top)"
+                              Foreground="{StaticResource TextPrimaryBrush}"
+                              FontSize="11.5"
+                              Margin="0,2,0,4"
+                              Checked="AlwaysOnTopCheck_Changed"
+                              Unchecked="AlwaysOnTopCheck_Changed"/>
+
+                    <CheckBox x:Name="HideOnDeactivateCheck"
+                              Content="Tự ẩn overlay khi click ra ngoài"
+                              Foreground="{StaticResource TextPrimaryBrush}"
+                              FontSize="11.5"
+                              Margin="0,0,0,8"
+                              Checked="HideOnDeactivateCheck_Changed"
+                              Unchecked="HideOnDeactivateCheck_Changed"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="MemoryText"
+                                   Text="RAM hiện tại: -- MB"
+                                   Foreground="{StaticResource AccentTealBrush}"
+                                   FontSize="11.5"
+                                   VerticalAlignment="Center"/>
+                        <Button Content="Xóa cache icon"
+                                Grid.Column="1"
+                                Style="{StaticResource FlatButtonStyle}"
+                                FontSize="11"
+                                Padding="8,3"
+                                Click="ClearCacheBtn_Click"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

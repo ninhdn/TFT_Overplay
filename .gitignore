@@ -1,0 +1,17 @@
+# .NET
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+TestResults/
+publish/
+
+# Local secrets & runtime cache
+appsettings.local.json
+settings.json
+*.log
+cache/
+icons/

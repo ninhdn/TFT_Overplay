@@ -1,0 +1,54 @@
+name: Release Windows Single-File EXE
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore & Run Unit Tests
+        run: |
+          dotnet restore TftOverlay.slnx
+          dotnet test TftOverlay.slnx -c Release --filter "FullyQualifiedName!~SyncAsync_LiveCDragon" --verbosity normal
+
+      - name: Publish Single-File Win-x64 EXE
+        run: |
+          dotnet publish src/TftOverlay.App/TftOverlay.App.csproj `
+            -c Release `
+            -r win-x64 `
+            --self-contained true `
+            -p:PublishSingleFile=true `
+            -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:EnableCompressionInSingleFile=true `
+            -p:DebugType=none `
+            -p:DebugSymbols=false `
+            -o publish
+          Move-Item -Path publish/TftMetaOverlay.exe -Destination publish/TftMetaOverlay-win-x64.exe -Force
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: publish/TftMetaOverlay-win-x64.exe
+          generate_release_notes: true
+          body: |
+            ### TFT Meta Overlay — Bản phát hành Windows (Single-File EXE)
+
+            - Tải **`TftMetaOverlay-win-x64.exe`** bên dưới và chạy trực tiếp (không cần cài thêm .NET Runtime).
+            - Đặt game TFT ở chế độ **Không viền (Borderless)** và nhấn **`Alt + T`** để ẩn/hiện nhanh overlay.
+            - Lần đầu mở ứng dụng sẽ tự động đồng bộ dữ liệu tướng, tộc/hệ và trang bị tiếng Việt từ CommunityDragon.
