@@ -16,6 +16,7 @@ public sealed class OverlayAppState : IDisposable
     public IconCacheService IconCache { get; }
     public RiotApiClient RiotApi { get; }
     public MetaCrawlerService MetaCrawler { get; }
+    public MetaFeedService MetaFeed { get; }
 
     public AppSettings Settings { get; private set; } = new();
     public StaticCatalog Catalog { get; private set; } = new();
@@ -34,16 +35,19 @@ public sealed class OverlayAppState : IDisposable
         IconCache = new IconCacheService(_http, Paths);
         RiotApi = new RiotApiClient(_http, new RiotRateLimiter());
         MetaCrawler = new MetaCrawlerService(RiotApi, Paths);
+        MetaFeed = new MetaFeedService(_http);
     }
 
     public async Task InitializeFromDiskAsync(CancellationToken ct = default)
     {
         Settings = await SettingsStore.LoadAsync(ct).ConfigureAwait(false);
 
-        var targetSet = Settings.ActiveSetNumber;
-        if (targetSet <= 0)
+        var latestCached = Paths.DetectLatestCachedSet();
+        var targetSet = AppPaths.ResolveTargetSetNumber(Settings.ActiveSetNumber, latestCached);
+        if (targetSet > Settings.ActiveSetNumber)
         {
-            targetSet = DetectLatestCachedSet() ?? 0;
+            Settings.ActiveSetNumber = targetSet;
+            await SettingsStore.SaveAsync(Settings, ct).ConfigureAwait(false);
         }
 
         if (targetSet > 0)
@@ -58,6 +62,64 @@ public sealed class OverlayAppState : IDisposable
         {
             await LoadMetaAndCustomForSetAsync(Catalog.SetNumber, ct).ConfigureAwait(false);
         }
+    }
+
+    public bool ShouldAutoRefreshFeed()
+    {
+        if (!Settings.AutoUpdateFeedOnStartup || string.IsNullOrWhiteSpace(Settings.MetaFeedUrl))
+        {
+            return false;
+        }
+
+        if (Snapshot.Comps.Count == 0 || Snapshot.Source.StartsWith("Starter", StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+
+        return (DateTimeOffset.UtcNow - Snapshot.GeneratedAtUtc) > TimeSpan.FromHours(3);
+    }
+
+    public async Task PullMetaFeedAsync(
+        IProgress<SyncProgress>? progress = null,
+        CancellationToken ct = default)
+    {
+        progress?.Report(new SyncProgress("Feed", 20, "Đang tải Meta Feed mới nhất..."));
+        var snapshot = await MetaFeed.FetchAsync(Settings.MetaFeedUrl, ct).ConfigureAwait(false);
+
+        if (Catalog.SetNumber != snapshot.SetNumber)
+        {
+            progress?.Report(new SyncProgress("Catalog", 50, $"Phát hiện Set {snapshot.SetNumber} — đang đồng bộ dữ liệu Patch..."));
+            Catalog = await CDragon.SyncAsync(snapshot.SetNumber, progress, ct).ConfigureAwait(false);
+        }
+
+        foreach (var comp in snapshot.Comps)
+        {
+            comp.IsPinned = PinnedCompIds.Contains(comp.Id);
+        }
+
+        Snapshot = snapshot;
+        Settings.ActiveSetNumber = snapshot.SetNumber;
+
+        await JsonFileStore.SaveAtomicAsync(Paths.GetMetaSnapshotPath(snapshot.SetNumber), Snapshot, ct)
+            .ConfigureAwait(false);
+
+        CustomComps = await JsonFileStore.LoadOrDefaultAsync(
+            Paths.GetCustomCompsPath(snapshot.SetNumber),
+            static () => new List<MetaComp>(),
+            ct).ConfigureAwait(false);
+
+        PinnedCompIds = Snapshot.Comps
+            .Where(c => c.IsPinned)
+            .Select(c => c.Id)
+            .Concat(CustomComps.Where(c => c.IsPinned).Select(c => c.Id))
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        await IconCache.PrefetchScopedIconsAsync(Catalog, Snapshot, progress, ct).ConfigureAwait(false);
+        await JsonFileStore.SaveAtomicAsync(Paths.GetStaticCatalogPath(Catalog.SetNumber), Catalog, ct)
+            .ConfigureAwait(false);
+        await SettingsStore.SaveAsync(Settings, ct).ConfigureAwait(false);
+
+        progress?.Report(new SyncProgress("Done", 100, $"Đã cập nhật {Snapshot.Comps.Count} đội hình Set {Snapshot.SetNumber} từ Meta Feed."));
     }
 
     public async Task SyncCDragonAsync(
@@ -207,24 +269,6 @@ public sealed class OverlayAppState : IDisposable
     {
         var setNum = Catalog.SetNumber > 0 ? Catalog.SetNumber : Math.Max(1, Settings.ActiveSetNumber);
         return JsonFileStore.SaveAtomicAsync(Paths.GetCustomCompsPath(setNum), CustomComps, ct);
-    }
-
-    private int? DetectLatestCachedSet()
-    {
-        if (!Directory.Exists(Paths.BaseDirectory)) return null;
-
-        var sets = new List<int>();
-        foreach (var file in Directory.EnumerateFiles(Paths.BaseDirectory, "static-set*.json"))
-        {
-            var name = Path.GetFileNameWithoutExtension(file);
-            if (name.StartsWith("static-set", StringComparison.OrdinalIgnoreCase) &&
-                int.TryParse(name["static-set".Length..], out var num))
-            {
-                sets.Add(num);
-            }
-        }
-
-        return sets.Count > 0 ? sets.Max() : null;
     }
 
     public void Dispose()

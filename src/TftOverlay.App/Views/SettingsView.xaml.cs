@@ -57,6 +57,9 @@ public partial class SettingsView : UserControl
         AlwaysOnTopCheck.IsChecked = state.Settings.AlwaysOnTop;
         HideOnDeactivateCheck.IsChecked = state.Settings.HideOnDeactivate;
 
+        FeedUrlBox.Text = state.Settings.MetaFeedUrl;
+        AutoUpdateFeedCheck.IsChecked = state.Settings.AutoUpdateFeedOnStartup;
+
         _syncingKeyBoxes = true;
         ApiKeyPasswordBox.Password = state.Settings.RiotApiKey;
         ApiKeyTextBox.Text = state.Settings.RiotApiKey;
@@ -126,6 +129,24 @@ public partial class SettingsView : UserControl
                 RefreshMemoryStat();
                 DataUpdated?.Invoke();
                 ToastRequested?.Invoke($"Đã đồng bộ Set {_state.Catalog.SetNumber} ({_state.Catalog.PatchVersion})");
+            });
+        });
+    }
+
+    private async void FetchFeedBtn_Click(object sender, RoutedEventArgs e)
+    {
+        if (_state == null || _activeCts != null) return;
+
+        await SaveCurrentSettingsAsync();
+        await RunBusyTaskAsync(async (progress, ct) =>
+        {
+            await _state.PullMetaFeedAsync(progress, ct);
+            Dispatcher.Invoke(() =>
+            {
+                RefreshCatalogStatus();
+                RefreshMemoryStat();
+                DataUpdated?.Invoke();
+                ToastRequested?.Invoke($"Đã tải {_state.Snapshot.Comps.Count} đội hình Set {_state.Snapshot.SetNumber} từ Meta Feed!");
             });
         });
     }
@@ -211,6 +232,7 @@ public partial class SettingsView : UserControl
 
     private void SetBusy(bool busy)
     {
+        FetchFeedBtn.IsEnabled = !busy;
         SyncPatchBtn.IsEnabled = !busy;
         TestKeyBtn.IsEnabled = !busy;
         CrawlMetaBtn.IsEnabled = !busy;
@@ -305,6 +327,20 @@ public partial class SettingsView : UserControl
         OpacityLabel.Text = $"Độ đậm cửa sổ: {(int)Math.Round(OpacitySlider.Value * 100)}%";
         OverlaySettingsChanged?.Invoke();
         ScheduleDebouncedSave();
+    }
+
+    private void FeedUrlBox_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        if (_suppressUiEvents || _state == null) return;
+        _state.Settings.MetaFeedUrl = FeedUrlBox.Text.Trim();
+        ScheduleDebouncedSave();
+    }
+
+    private async void AutoUpdateFeedCheck_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_suppressUiEvents || _state == null) return;
+        _state.Settings.AutoUpdateFeedOnStartup = AutoUpdateFeedCheck.IsChecked == true;
+        await SaveCurrentSettingsAsync();
     }
 
     private void ScheduleDebouncedSave()

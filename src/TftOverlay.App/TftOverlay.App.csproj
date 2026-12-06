@@ -8,7 +8,7 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
     <AssemblyName>TftMetaOverlay</AssemblyName>
-    <Version>1.1.0</Version>
+    <Version>1.2.0</Version>
     <Product>TFT Meta Overlay</Product>
     <Authors>Ninh Ngo</Authors>
     <Description>Overlay hiển thị đội hình Meta TFT siêu nhẹ dành cho Windows — tra cứu đội hình, xếp bài 4x7, ghép đồ nhanh và copy mã Team Planner.</Description>

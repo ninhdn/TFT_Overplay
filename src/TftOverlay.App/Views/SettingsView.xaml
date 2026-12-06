@@ -4,6 +4,47 @@
              Background="Transparent">
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="0,0,2,8">
+            <!-- Section 0: Fast Serverless Meta Feed -->
+            <Border Background="{StaticResource BgCardBrush}"
+                    BorderBrush="{StaticResource AccentTealBrush}"
+                    BorderThickness="1"
+                    CornerRadius="7"
+                    Padding="10"
+                    Margin="0,0,0,8">
+                <StackPanel>
+                    <TextBlock Text="META FEED NHANH (&lt; 1 GIÂY — KHÔNG CẦN API KEY)"
+                               Foreground="{StaticResource AccentTealBrush}"
+                               FontWeight="SemiBold"
+                               FontSize="11"/>
+                    <TextBlock Text="Tự động kéo JSON đội hình mới nhất từ GitHub Actions (cập nhật mỗi 6 giờ từ VN2 + KR)."
+                               Foreground="{StaticResource TextMutedBrush}"
+                               FontSize="11"
+                               TextWrapping="Wrap"
+                               Margin="0,4,0,6"/>
+
+                    <TextBlock Text="URL Meta Feed:" Foreground="{StaticResource TextMutedBrush}" FontSize="11" Margin="0,0,0,2"/>
+                    <TextBox x:Name="FeedUrlBox"
+                             Style="{StaticResource DarkTextBoxStyle}"
+                             FontSize="11"
+                             Margin="0,0,0,6"
+                             TextChanged="FeedUrlBox_TextChanged"/>
+
+                    <CheckBox x:Name="AutoUpdateFeedCheck"
+                              Content="Tự động kiểm tra Meta Feed mới khi mở app"
+                              Foreground="{StaticResource TextPrimaryBrush}"
+                              FontSize="11.5"
+                              Margin="0,0,0,8"
+                              Checked="AutoUpdateFeedCheck_Changed"
+                              Unchecked="AutoUpdateFeedCheck_Changed"/>
+
+                    <Button x:Name="FetchFeedBtn"
+                            Content="Tải Meta Feed ngay (&lt; 1s)"
+                            Style="{StaticResource GoldButtonStyle}"
+                            HorizontalAlignment="Left"
+                            Click="FetchFeedBtn_Click"/>
+                </StackPanel>
+            </Border>
+
             <!-- Section 1: CDragon Patch Sync -->
             <Border Background="{StaticResource BgCardBrush}"
                     BorderBrush="{StaticResource BorderBrushSubtle}"

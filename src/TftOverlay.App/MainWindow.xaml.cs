@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using System.Reflection;
+using System.Windows;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
@@ -20,6 +21,7 @@ public partial class MainWindow : Window
     private readonly DispatcherTimer _saveDebounceTimer = new() { Interval = TimeSpan.FromMilliseconds(350) };
     private bool _suppressOpacitySlider;
     private bool _isExiting;
+    private bool _isFeedRefreshing;
 
     public MainWindow()
     {
@@ -93,17 +95,65 @@ public partial class MainWindow : Window
 
         ApplyOverlaySettings();
 
+        var ver = Assembly.GetExecutingAssembly().GetName().Version;
+        if (ver != null)
+        {
+            VersionBadgeText.Text = $"v{ver.Major}.{ver.Minor}.{Math.Max(0, ver.Build)}";
+        }
+
         MetaView.BindState(_state);
         ItemsView.BindState(_state);
         SettingsTabView.BindState(_state);
         UpdatePatchBadge();
 
-        // First-run convenience: auto-sync free CommunityDragon static data + starter comps
+        // First-run convenience: sync live catalog + try Meta Feed (<1s)
         if (_state.Catalog.SetNumber <= 0)
         {
-            ShowToast("Đang tự động tải dữ liệu Patch từ CommunityDragon...");
+            ShowToast("Đang đồng bộ dữ liệu Patch & Meta mới nhất...");
             await SettingsTabView.TriggerPatchSyncAsync();
+            await RefreshFeedSilentAsync(showSuccessToast: true);
         }
+        else if (_state.ShouldAutoRefreshFeed())
+        {
+            _ = RefreshFeedSilentAsync(showSuccessToast: false);
+        }
+    }
+
+    private async Task RefreshFeedSilentAsync(bool showSuccessToast)
+    {
+        if (_isFeedRefreshing) return;
+        _isFeedRefreshing = true;
+        QuickFeedRefreshBtn.IsEnabled = false;
+        try
+        {
+            await _state.PullMetaFeedAsync();
+            UpdatePatchBadge();
+            MetaView.RefreshData();
+            ItemsView.RefreshData();
+            SettingsTabView.RefreshCatalogStatus();
+            if (showSuccessToast)
+            {
+                ShowToast($"Đã cập nhật Set {_state.Snapshot.SetNumber} ({_state.Snapshot.Comps.Count} bài) từ Meta Feed!");
+            }
+        }
+        catch (Exception ex)
+        {
+            if (showSuccessToast)
+            {
+                ShowToast(ex.Message);
+            }
+        }
+        finally
+        {
+            _isFeedRefreshing = false;
+            QuickFeedRefreshBtn.IsEnabled = true;
+        }
+    }
+
+    private async void QuickFeedRefreshBtn_Click(object sender, RoutedEventArgs e)
+    {
+        ShowToast("Đang tải Meta Feed mới nhất...");
+        await RefreshFeedSilentAsync(showSuccessToast: true);
     }
 
     private IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)

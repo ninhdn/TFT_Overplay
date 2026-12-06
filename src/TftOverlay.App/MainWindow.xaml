@@ -60,12 +60,18 @@
                         <TextBlock Text="TFT Meta Overlay"
                                    Foreground="{StaticResource TextPrimaryBrush}"
                                    FontWeight="Bold"
-                                   FontSize="13"
+                                   FontSize="12.5"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock x:Name="VersionBadgeText"
+                                   Text="v1.2.0"
+                                   Foreground="{StaticResource TextMutedBrush}"
+                                   FontSize="9.5"
+                                   Margin="5,2,0,0"
                                    VerticalAlignment="Center"/>
                         <Border Background="#1E293B"
                                 CornerRadius="4"
                                 Padding="5,1"
-                                Margin="7,0,0,0"
+                                Margin="6,0,0,0"
                                 VerticalAlignment="Center">
                             <TextBlock x:Name="PatchBadgeText"
                                        Text="Sync..."
@@ -77,14 +83,22 @@
 
                     <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                         <Slider x:Name="QuickOpacitySlider"
-                                Width="52"
+                                Width="48"
                                 Minimum="0.50"
                                 Maximum="1.00"
                                 Value="0.94"
                                 VerticalAlignment="Center"
-                                Margin="0,0,4,0"
+                                Margin="0,0,3,0"
                                 ToolTip="Độ đậm cửa sổ"
                                 ValueChanged="QuickOpacitySlider_ValueChanged"/>
+                        <Button x:Name="QuickFeedRefreshBtn"
+                                Content="↻"
+                                Style="{StaticResource IconButtonStyle}"
+                                Foreground="{StaticResource AccentTealBrush}"
+                                FontSize="13"
+                                FontWeight="Bold"
+                                ToolTip="Cập nhật nhanh Meta Feed (&lt; 1s)"
+                                Click="QuickFeedRefreshBtn_Click"/>
                         <Button x:Name="PinTopmostBtn"
                                 Content="📌"
                                 Style="{StaticResource IconButtonStyle}"

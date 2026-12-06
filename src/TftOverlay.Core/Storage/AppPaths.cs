@@ -32,4 +32,32 @@ public sealed class AppPaths
         Directory.CreateDirectory(IconsDirectory);
         Directory.CreateDirectory(MatchCacheDirectory);
     }
+
+    public int? DetectLatestCachedSet()
+    {
+        if (!Directory.Exists(BaseDirectory)) return null;
+
+        var sets = new List<int>();
+        foreach (var file in Directory.EnumerateFiles(BaseDirectory, "static-set*.json"))
+        {
+            var name = Path.GetFileNameWithoutExtension(file);
+            if (name.StartsWith("static-set", StringComparison.OrdinalIgnoreCase) &&
+                int.TryParse(name["static-set".Length..], out var num) &&
+                num > 0)
+            {
+                sets.Add(num);
+            }
+        }
+
+        return sets.Count > 0 ? sets.Max() : null;
+    }
+
+    public static int ResolveTargetSetNumber(int configuredSetNumber, int? latestCachedSetNumber)
+    {
+        if (latestCachedSetNumber is > 0 && latestCachedSetNumber.Value > configuredSetNumber)
+        {
+            return latestCachedSetNumber.Value;
+        }
+        return configuredSetNumber > 0 ? configuredSetNumber : (latestCachedSetNumber ?? 0);
+    }
 }

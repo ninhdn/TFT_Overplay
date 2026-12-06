@@ -23,30 +23,33 @@
 - **Bàn cờ lục giác 4×7 & Copy Team Planner Code:** Xem trực quan vị trí xếp bài và copy mã đội hình chỉ với 1 click để dán thẳng vào Team Planner trong game.
 - **Lọc siêu tốc theo ván đấu:** Tìm kiếm tiếng Việt không dấu, lọc theo **tướng đang ra**, **mảnh đồ đang cầm**, lối chơi (`Fast 8`, `Reroll`, `Fast 9`), và ghim/tạo **Bài tủ** cá nhân.
 - **Bảng ghép đồ nhanh:** Chọn 1 mảnh đồ cơ bản để xem ngay toàn bộ trang bị hoàn chỉnh ghép được và nhảy thẳng tới đội hình phù hợp.
-- **Tự động cập nhật dữ liệu:** Đồng bộ miễn phí dữ liệu tướng, tộc/hệ, trang bị tiếng Việt từ **CommunityDragon**, kèm tùy chọn kéo meta thực tế từ Rank Thách Đấu qua **Riot API**.
+- **Tự động cập nhật dữ liệu:**
+  - **Meta Feed (< 1 giây, mặc định):** Tải JSON đội hình đã tổng hợp sẵn từ GitHub, không cần nhập API key trên máy cá nhân.
+  - **Riot API trực tiếp (tùy chọn):** Kéo trực tiếp trận đấu xếp hạng theo khu vực (`VN2`, `KR`, `NA1`, ...) ngay trong app.
 
 ## Tải về & Sử dụng
 
 1. Tải file **`TftMetaOverlay-win-x64.exe`** tại trang [**Releases**](https://github.com/ninhdn/TFT_Overplay/releases/latest) (chỉ 1 file duy nhất, không cần cài đặt thêm gì).
 2. Trong game TFT, đặt chế độ hiển thị là **Không viền (Borderless)**.
-3. Mở `TftMetaOverlay-win-x64.exe` — lần đầu ứng dụng sẽ tự tải dữ liệu mùa hiện tại.
+3. Mở `TftMetaOverlay-win-x64.exe` — ứng dụng tự động tải dữ liệu mùa mới nhất & Meta Feed chỉ trong ~1 giây.
 
 ### Phím tắt & Thao tác nhanh
 
 | Phím tắt / Nút | Chức năng |
 | :--- | :--- |
 | **`Alt + T`** | Ẩn / Hiện nhanh Overlay trong trận *(tùy chỉnh được trong Cài đặt)* |
+| **Nút `↻` trên header** | Cập nhật nhanh Meta Feed mới nhất (`< 1s`) |
 | **Biểu tượng ghim (`📌`)** | Bật / Tắt chế độ luôn nổi trên game (`Always-on-Top`) |
 | **Thanh kéo trên header** | Chỉnh nhanh độ trong suốt của cửa sổ (`50% – 100%`) |
 | **Nút `—` / Khay hệ thống** | Thu gọn vào System Tray (click đúp icon khay để mở lại) |
 
-## Cập nhật Meta từ Riot API (Tùy chọn)
+## Tự động cập nhật Meta Feed mỗi 6 giờ (GitHub Actions)
 
-Ứng dụng hoạt động ngay từ lần mở đầu mà không bắt buộc có API key. Nếu muốn tự tổng hợp số liệu từ Rank Thách Đấu / Đại Cao Thủ:
+Repository đã tích hợp sẵn workflow `.github/workflows/update-meta-feed.yml` để tự động tổng hợp meta từ `VN2` + `KR` vào `data/meta-latest.json`:
 
-1. Đăng nhập [Riot Developer Portal](https://developer.riotgames.com/) và nhấn **Regenerate API Key** (hoặc đăng ký *Personal API Key* để dùng dài hạn).
-2. Mở tab **Dữ Liệu & Cài Đặt** trong app, dán key vào ô **Riot API Key** và chọn server (`VN2`, `KR`, `NA1`, ...).
-3. Nhấn **Kiểm tra Key** → **Cập nhật Meta ngay**.
+1. Mở repo trên GitHub → **Settings** → **Secrets and variables** → **Actions**.
+2. Nhấn **New repository secret**: Name = `RIOT_API_KEY`, Value = Riot *Personal API Key* của bạn.
+3. Workflow sẽ tự chạy mỗi 6 giờ (hoặc bấm **Run workflow** trong tab **Actions** để cập nhật ngay).
 
 ## Build từ mã nguồn
 

@@ -1,0 +1,68 @@
+name: Update Meta Feed
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      regions:
+        description: 'Comma-separated Riot regions (e.g. VN2,KR)'
+        required: false
+        default: 'VN2,KR'
+      matches_per_region:
+        description: 'Ranked matches per region'
+        required: false
+        default: '60'
+
+permissions:
+  contents: write
+
+jobs:
+  update-feed:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check RIOT_API_KEY secret
+        id: check_key
+        env:
+          RIOT_API_KEY: ${{ secrets.RIOT_API_KEY }}
+        run: |
+          if [ -z "$RIOT_API_KEY" ]; then
+            echo "has_key=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::RIOT_API_KEY secret is not configured yet. Add RIOT_API_KEY in Settings -> Secrets and variables -> Actions to enable automatic 6-hour Meta Feed updates."
+          else
+            echo "has_key=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup .NET 10 SDK
+        if: steps.check_key.outputs.has_key == 'true'
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Build & Run Meta Feed Generator
+        if: steps.check_key.outputs.has_key == 'true'
+        env:
+          RIOT_API_KEY: ${{ secrets.RIOT_API_KEY }}
+        run: |
+          REGIONS="${{ github.event.inputs.regions || 'VN2,KR' }}"
+          MATCHES="${{ github.event.inputs.matches_per_region || '60' }}"
+          dotnet run --project src/TftOverlay.FeedBuilder/TftOverlay.FeedBuilder.csproj -c Release -- \
+            --output data/meta-latest.json \
+            --regions "$REGIONS" \
+            --matches "$MATCHES"
+
+      - name: Commit & Push Updated Feed
+        if: steps.check_key.outputs.has_key == 'true'
+        run: |
+          if [ -n "$(git status --porcelain data/meta-latest.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/meta-latest.json
+            git commit -m "chore(meta): update Set meta feed [skip ci]"
+            git push
+          else
+            echo "No changes to data/meta-latest.json."
+          fi

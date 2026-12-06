@@ -1,3 +1,5 @@
+using TftOverlay.Core.Services;
+
 namespace TftOverlay.Core.Models;
 
 public sealed class AppSettings
@@ -6,6 +8,8 @@ public sealed class AppSettings
     public string Region { get; set; } = "VN2";
     public int ActiveSetNumber { get; set; } = 0; // 0 = auto-detect latest
     public int MatchSampleSize { get; set; } = 45; // 20..200 (<= 45 fits in 1 fast burst!)
+    public string MetaFeedUrl { get; set; } = MetaFeedService.DefaultFeedUrl;
+    public bool AutoUpdateFeedOnStartup { get; set; } = true;
     public string HotkeyModifiers { get; set; } = "Alt";
     public string HotkeyKey { get; set; } = "T";
     public double OverlayOpacity { get; set; } = 0.94;
@@ -39,5 +43,6 @@ public sealed class AppSettings
         if (ActiveSetNumber < 0) ActiveSetNumber = 0;
         if (string.IsNullOrWhiteSpace(HotkeyModifiers)) HotkeyModifiers = "Alt";
         if (string.IsNullOrWhiteSpace(HotkeyKey)) HotkeyKey = "T";
+        if (string.IsNullOrWhiteSpace(MetaFeedUrl)) MetaFeedUrl = MetaFeedService.DefaultFeedUrl;
     }
 }

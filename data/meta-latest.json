@@ -1,0 +1,2134 @@
+{
+  "setNumber": 19,
+  "patchVersion": "16.23.1",
+  "region": "VN2",
+  "sampleMatchCount": 45,
+  "generatedAtUtc": "2026-12-06T12:33:45.482796+00:00",
+  "latestMatchUtc": "2026-12-06T12:06:15.327+00:00",
+  "source": "Riot API (VN2 \u2022 45 tr\u1EADn \u2022 m\u1EDBi nh\u1EA5t 19:06 06/12)",
+  "comps": [
+    {
+      "id": "riot-19-202b63fb",
+      "name": "Rock Vayne",
+      "tier": "S",
+      "playstyle": "Fast 9",
+      "avgPlacement": 3.12,
+      "top4Rate": 75,
+      "winRate": 25,
+      "pickRate": 2.3,
+      "sampleCount": 8,
+      "units": [
+        {
+          "championApiName": "DA_Vayne19",
+          "targetStars": 2,
+          "isCarry": true,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_GuinsoosRageblade",
+            "DA_InfinityEdge",
+            "DA_KrakensFury"
+          ],
+          "row": 3,
+          "col": 0
+        },
+        {
+          "championApiName": "DA_Pyke19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_InfinityEdge",
+            "DA_EdgeOfNight",
+            "DA_BlueBuff"
+          ],
+          "row": 3,
+          "col": 1
+        },
+        {
+          "championApiName": "DA_Swain19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": true,
+          "recommendedItems": [
+            "DA_Evenshroud",
+            "DA_ProtectorsVow",
+            "DA_SpiritVisage"
+          ],
+          "row": 0,
+          "col": 3
+        },
+        {
+          "championApiName": "DA_Galio19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_WarmogsArmor",
+            "DA_ProtectorsVow",
+            "DA_SpiritVisage"
+          ],
+          "row": 0,
+          "col": 4
+        },
+        {
+          "championApiName": "DA_Samira19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_TacticiansCape",
+            "DA_DemonVision19_Emblem"
+          ],
+          "row": 1,
+          "col": 3
+        },
+        {
+          "championApiName": "DA_Smeech19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_Bloodthirster",
+            "DA_SteraksGage",
+            "DA_KrakensFury"
+          ],
+          "row": 3,
+          "col": 6
+        },
+        {
+          "championApiName": "DA_Vladimir19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_ArchangelsStaff",
+            "DA_ThiefsGloves",
+            "DA_Morellonomicon"
+          ],
+          "row": 3,
+          "col": 5
+        },
+        {
+          "championApiName": "DA_Rell19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_ProtectorsVow",
+            "DA_WarmogsArmor",
+            "DA_GargoyleStoneplate"
+          ],
+          "row": 0,
+          "col": 2
+        },
+        {
+          "championApiName": "DA_TwistedFate19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_TacticiansCrown",
+            "DA_DemonVision19_Emblem",
+            "DA_RedBuff"
+          ],
+          "row": 3,
+          "col": 2
+        }
+      ],
+      "activeTraits": [
+        {
+          "traitName": "Rock",
+          "count": 4,
+          "activeMinUnits": 4,
+          "style": 4
+        },
+        {
+          "traitName": "H\u00E1t Ch\u00EDnh",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 2
+        },
+        {
+          "traitName": "X\u1EA1 Thu\u1EADt S\u01B0",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 2
+        },
+        {
+          "traitName": "Jazz",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 2
+        },
+        {
+          "traitName": "Ph\u00E1p S\u01B0",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 1
+        },
+        {
+          "traitName": "Ngo\u1EA1i \u0110\u1EA1o",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 1
+        },
+        {
+          "traitName": "\u0110\u1ED3 T\u1EC3",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 1
+        }
+      ],
+      "levelingGuide": "Gi\u1EEF m\u00E1u \u0111\u1EA7u tr\u1EADn, l\u00EAn 8 \u1EDF 4-2 \u1ED5n \u0111\u1ECBnh khung t\u1EA1m, t\u00EDch ti\u1EC1n l\u00EAn 9 \u1EDF 5-2 t\u00ECm t\u01B0\u1EDBng 5 v\u00E0ng.",
+      "teamPlannerCode": "",
+      "notes": "T\u1ED5ng h\u1EE3p t\u1EEB 8 l\u01B0\u1EE3t ch\u01A1i b\u1EADc Cao/Th\u00E1ch \u0110\u1EA5u (VN2).",
+      "isCustom": false,
+      "isPinned": false
+    },
+    {
+      "id": "riot-19-12a5a34a",
+      "name": "D\u0169ng S\u0129 Vayne",
+      "tier": "S",
+      "playstyle": "Fast 9",
+      "avgPlacement": 3.57,
+      "top4Rate": 68.6,
+      "winRate": 14.3,
+      "pickRate": 9.9,
+      "sampleCount": 35,
+      "units": [
+        {
+          "championApiName": "DA_Vayne19",
+          "targetStars": 2,
+          "isCarry": true,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_GuinsoosRageblade",
+            "DA_InfinityEdge",
+            "DA_KrakensFury"
+          ],
+          "row": 3,
+          "col": 0
+        },
+        {
+          "championApiName": "DA_Graves19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_SteraksGage",
+            "DA_HandOfJustice",
+            "DA_Deathblade"
+          ],
+          "row": 3,
+          "col": 5
+        },
+        {
+          "championApiName": "DA_Zac19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": true,
+          "recommendedItems": [
+            "DA_GargoyleStoneplate",
+            "DA_Crownguard",
+            "DA_WarmogsArmor"
+          ],
+          "row": 0,
+          "col": 3
+        },
+        {
+          "championApiName": "DA_Taric19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [],
+          "row": 1,
+          "col": 3
+        },
+        {
+          "championApiName": "DA_Pyke19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_ThiefsGloves",
+            "DA_SteraksGage",
+            "DA_EdgeOfNight"
+          ],
+          "row": 3,
+          "col": 6
+        },
+        {
+          "championApiName": "DA_Olaf19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_TacticiansCrown"
+          ],
+          "row": 1,
+          "col": 2
+        },
+        {
+          "championApiName": "DA_Yorick19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_WarmogsArmor",
+            "DA_SpiritVisage",
+            "DA_ProtectorsVow"
+          ],
+          "row": 0,
+          "col": 2
+        },
+        {
+          "championApiName": "DA_Gnar19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_TacticiansCape",
+            "DA_ThiefsGloves",
+            "DA_SteraksGage"
+          ],
+          "row": 3,
+          "col": 2
+        },
+        {
+          "championApiName": "DA_TwistedFate19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_GuinsoosRageblade",
+            "DA_LastWhisper",
+            "DA_BlueBuff"
+          ],
+          "row": 3,
+          "col": 1
+        }
+      ],
+      "activeTraits": [
+        {
+          "traitName": "D\u0169ng S\u0129",
+          "count": 4,
+          "activeMinUnits": 4,
+          "style": 4
+        },
+        {
+          "traitName": "X\u1EA1 Thu\u1EADt S\u01B0",
+          "count": 3,
+          "activeMinUnits": 3,
+          "style": 4
+        },
+        {
+          "traitName": "Rock",
+          "count": 3,
+          "activeMinUnits": 3,
+          "style": 2
+        },
+        {
+          "traitName": "Beach Pop",
+          "count": 3,
+          "activeMinUnits": 3,
+          "style": 1
+        },
+        {
+          "traitName": "Pentakill",
+          "count": 3,
+          "activeMinUnits": 3,
+          "style": 1
+        },
+        {
+          "traitName": "Ngo\u1EA1i \u0110\u1EA1o",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 2
+        },
+        {
+          "traitName": "Tango",
+          "count": 1,
+          "activeMinUnits": 1,
+          "style": 3
+        }
+      ],
+      "levelingGuide": "Gi\u1EEF m\u00E1u \u0111\u1EA7u tr\u1EADn, l\u00EAn 8 \u1EDF 4-2 \u1ED5n \u0111\u1ECBnh khung t\u1EA1m, t\u00EDch ti\u1EC1n l\u00EAn 9 \u1EDF 5-2 t\u00ECm t\u01B0\u1EDBng 5 v\u00E0ng.",
+      "teamPlannerCode": "",
+      "notes": "T\u1ED5ng h\u1EE3p t\u1EEB 35 l\u01B0\u1EE3t ch\u01A1i b\u1EADc Cao/Th\u00E1ch \u0110\u1EA5u (VN2).",
+      "isCustom": false,
+      "isPinned": false
+    },
+    {
+      "id": "riot-19-61ecdade",
+      "name": "Jazz Jinx",
+      "tier": "A",
+      "playstyle": "Fast 9",
+      "avgPlacement": 4.19,
+      "top4Rate": 59.4,
+      "winRate": 12.5,
+      "pickRate": 9,
+      "sampleCount": 32,
+      "units": [
+        {
+          "championApiName": "DA_Shyvana19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": true,
+          "recommendedItems": [
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage",
+            "DA_WarmogsArmor"
+          ],
+          "row": 0,
+          "col": 3
+        },
+        {
+          "championApiName": "DA_Annie19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_KDA19_Emblem",
+            "DA_GargoyleStoneplate",
+            "DA_SteadfastHeart"
+          ],
+          "row": 0,
+          "col": 1
+        },
+        {
+          "championApiName": "DA_Lucian19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_Pentakill19_Emblem",
+            "DA_TacticiansCape",
+            "DA_LastWhisper"
+          ],
+          "row": 3,
+          "col": 5
+        },
+        {
+          "championApiName": "DA_Jinx19",
+          "targetStars": 2,
+          "isCarry": true,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_GuinsoosRageblade",
+            "DA_InfinityEdge",
+            "DA_LastWhisper"
+          ],
+          "row": 3,
+          "col": 0
+        },
+        {
+          "championApiName": "DA_Yuumi19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_Morellonomicon",
+            "DA_BlueBuff",
+            "DA_JeweledGauntlet"
+          ],
+          "row": 3,
+          "col": 6
+        },
+        {
+          "championApiName": "DA_Braum19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_Evenshroud",
+            "DA_ThiefsGloves",
+            "DA_ProtectorsVow"
+          ],
+          "row": 0,
+          "col": 2
+        },
+        {
+          "championApiName": "DA_Galio19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_ProtectorsVow",
+            "DA_Crownguard",
+            "DA_Evenshroud"
+          ],
+          "row": 0,
+          "col": 4
+        },
+        {
+          "championApiName": "DA_Mel19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_SpearOfShojin",
+            "DA_Morellonomicon",
+            "DA_RedBuff"
+          ],
+          "row": 3,
+          "col": 1
+        }
+      ],
+      "activeTraits": [
+        {
+          "traitName": "Jazz",
+          "count": 3,
+          "activeMinUnits": 3,
+          "style": 4
+        },
+        {
+          "traitName": "Ionic Spark",
+          "count": 3,
+          "activeMinUnits": 3,
+          "style": 2
+        },
+        {
+          "traitName": "Hitmaker",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 4
+        },
+        {
+          "traitName": "Illbeats",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 4
+        },
+        {
+          "traitName": "Ph\u00E1p S\u01B0",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 1
+        },
+        {
+          "traitName": "H\u00E1t Ch\u00EDnh",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 1
+        },
+        {
+          "traitName": "Encore",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 1
+        }
+      ],
+      "levelingGuide": "Gi\u1EEF m\u00E1u \u0111\u1EA7u tr\u1EADn, l\u00EAn 8 \u1EDF 4-2 \u1ED5n \u0111\u1ECBnh khung t\u1EA1m, t\u00EDch ti\u1EC1n l\u00EAn 9 \u1EDF 5-2 t\u00ECm t\u01B0\u1EDBng 5 v\u00E0ng.",
+      "teamPlannerCode": "",
+      "notes": "T\u1ED5ng h\u1EE3p t\u1EEB 32 l\u01B0\u1EE3t ch\u01A1i b\u1EADc Cao/Th\u00E1ch \u0110\u1EA5u (VN2).",
+      "isCustom": false,
+      "isPinned": false
+    },
+    {
+      "id": "riot-19-203709ac",
+      "name": "T\u1ED1c K\u00EDch Zeri",
+      "tier": "A",
+      "playstyle": "Fast 9",
+      "avgPlacement": 4.19,
+      "top4Rate": 55.6,
+      "winRate": 22.2,
+      "pickRate": 7.6,
+      "sampleCount": 27,
+      "units": [
+        {
+          "championApiName": "DA_DrMundo19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": true,
+          "recommendedItems": [
+            "DA_SpiritVisage",
+            "DA_GargoyleStoneplate",
+            "DA_Crownguard"
+          ],
+          "row": 0,
+          "col": 3
+        },
+        {
+          "championApiName": "DA_Leona19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_Evenshroud",
+            "DA_SunfireCape",
+            "DA_ThiefsGloves"
+          ],
+          "row": 0,
+          "col": 1
+        },
+        {
+          "championApiName": "DA_Galio19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_Crownguard",
+            "DA_Evenshroud",
+            "DA_SpiritVisage"
+          ],
+          "row": 0,
+          "col": 5
+        },
+        {
+          "championApiName": "DA_Smeech19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_SteraksGage",
+            "DA_TitansResolve",
+            "DA_EdgeOfNight"
+          ],
+          "row": 3,
+          "col": 6
+        },
+        {
+          "championApiName": "DA_Jax19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [],
+          "row": 1,
+          "col": 3
+        },
+        {
+          "championApiName": "DA_Nunu19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_Morellonomicon",
+            "DA_ThiefsGloves",
+            "DA_AdaptiveHelm"
+          ],
+          "row": 0,
+          "col": 2
+        },
+        {
+          "championApiName": "DA_Zeri19",
+          "targetStars": 2,
+          "isCarry": true,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_InfinityEdge",
+            "DA_SpearOfShojin",
+            "DA_LastWhisper"
+          ],
+          "row": 3,
+          "col": 0
+        },
+        {
+          "championApiName": "DA_Vi19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_Mosher19_Emblem",
+            "DA_EdgeOfNight",
+            "DA_ThiefsGloves"
+          ],
+          "row": 3,
+          "col": 1
+        },
+        {
+          "championApiName": "DA_Rell19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_GargoyleStoneplate",
+            "DA_WarmogsArmor",
+            "DA_Crownguard"
+          ],
+          "row": 0,
+          "col": 4
+        }
+      ],
+      "activeTraits": [
+        {
+          "traitName": "T\u1ED1c K\u00EDch",
+          "count": 3,
+          "activeMinUnits": 3,
+          "style": 2
+        },
+        {
+          "traitName": "Jazz",
+          "count": 3,
+          "activeMinUnits": 3,
+          "style": 2
+        },
+        {
+          "traitName": "EDM",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 4
+        },
+        {
+          "traitName": "Qu\u1EA3n L\u00FD",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 4
+        },
+        {
+          "traitName": "V\u1EC7 S\u0129",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 1
+        },
+        {
+          "traitName": "H\u00E1t Ch\u00EDnh",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 1
+        },
+        {
+          "traitName": "Disco",
+          "count": 1,
+          "activeMinUnits": 1,
+          "style": 3
+        }
+      ],
+      "levelingGuide": "Gi\u1EEF m\u00E1u \u0111\u1EA7u tr\u1EADn, l\u00EAn 8 \u1EDF 4-2 \u1ED5n \u0111\u1ECBnh khung t\u1EA1m, t\u00EDch ti\u1EC1n l\u00EAn 9 \u1EDF 5-2 t\u00ECm t\u01B0\u1EDBng 5 v\u00E0ng.",
+      "teamPlannerCode": "",
+      "notes": "T\u1ED5ng h\u1EE3p t\u1EEB 27 l\u01B0\u1EE3t ch\u01A1i b\u1EADc Cao/Th\u00E1ch \u0110\u1EA5u (VN2).",
+      "isCustom": false,
+      "isPinned": false
+    },
+    {
+      "id": "riot-19-484e2100",
+      "name": "Beach Pop Graves",
+      "tier": "A",
+      "playstyle": "Fast 8",
+      "avgPlacement": 4.2,
+      "top4Rate": 60,
+      "winRate": 0,
+      "pickRate": 2.8,
+      "sampleCount": 10,
+      "units": [
+        {
+          "championApiName": "DA_Graves19",
+          "targetStars": 2,
+          "isCarry": true,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_LastWhisper",
+            "DA_Bloodthirster",
+            "DA_SteraksGage"
+          ],
+          "row": 3,
+          "col": 0
+        },
+        {
+          "championApiName": "DA_Zac19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": true,
+          "recommendedItems": [
+            "DA_Crownguard",
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage"
+          ],
+          "row": 0,
+          "col": 3
+        },
+        {
+          "championApiName": "DA_Taliyah19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_JeweledGauntlet",
+            "DA_VoidStaff",
+            "DA_BlueBuff"
+          ],
+          "row": 3,
+          "col": 6
+        },
+        {
+          "championApiName": "DA_Renekton19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_ThiefsGloves",
+            "DA_SpiritVisage",
+            "DA_LastWhisper"
+          ],
+          "row": 0,
+          "col": 2
+        },
+        {
+          "championApiName": "DA_Pyke19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_ThiefsGloves",
+            "DA_SteraksGage",
+            "DA_VoidStaff"
+          ],
+          "row": 3,
+          "col": 1
+        },
+        {
+          "championApiName": "DA_Taric19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_SunfireCape",
+            "DA_Evenshroud",
+            "DA_SteraksGage"
+          ],
+          "row": 0,
+          "col": 4
+        },
+        {
+          "championApiName": "DA_Yuumi19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_RabadonsDeathcap",
+            "DA_Oceansong19_Emblem",
+            "DA_BlueBuff"
+          ],
+          "row": 3,
+          "col": 5
+        },
+        {
+          "championApiName": "DA_Syndra19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_RedBuff"
+          ],
+          "row": 3,
+          "col": 2
+        }
+      ],
+      "activeTraits": [
+        {
+          "traitName": "Beach Pop",
+          "count": 6,
+          "activeMinUnits": 6,
+          "style": 4
+        },
+        {
+          "traitName": "Ngo\u1EA1i \u0110\u1EA1o",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 2
+        },
+        {
+          "traitName": "H\u00E1t Ch\u00EDnh",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 2
+        },
+        {
+          "traitName": "Illbeats",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 2
+        },
+        {
+          "traitName": "D\u0169ng S\u0129",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 1
+        },
+        {
+          "traitName": "Encore",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 1
+        }
+      ],
+      "levelingGuide": "2-1 l\u00EAn 4, 2-5 l\u00EAn 5, 3-2 l\u00EAn 6, 4-2 l\u00EAn 8 roll m\u1EA1nh t\u00ECm ch\u1EE7 l\u1EF1c 4 v\u00E0ng 2\u2605.",
+      "teamPlannerCode": "",
+      "notes": "T\u1ED5ng h\u1EE3p t\u1EEB 10 l\u01B0\u1EE3t ch\u01A1i b\u1EADc Cao/Th\u00E1ch \u0110\u1EA5u (VN2).",
+      "isCustom": false,
+      "isPinned": false
+    },
+    {
+      "id": "riot-19-7df8210c",
+      "name": "Jax Reroll",
+      "tier": "A",
+      "playstyle": "Reroll",
+      "avgPlacement": 4.33,
+      "top4Rate": 50,
+      "winRate": 16.7,
+      "pickRate": 1.7,
+      "sampleCount": 6,
+      "units": [
+        {
+          "championApiName": "DA_Jax19",
+          "targetStars": 3,
+          "isCarry": true,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_TitansResolve",
+            "DA_SpearOfShojin",
+            "DA_Bloodthirster"
+          ],
+          "row": 3,
+          "col": 0
+        },
+        {
+          "championApiName": "DA_Nasus19",
+          "targetStars": 3,
+          "isCarry": false,
+          "isTank": true,
+          "recommendedItems": [
+            "DA_Crownguard",
+            "DA_SpiritVisage",
+            "DA_WarmogsArmor"
+          ],
+          "row": 0,
+          "col": 3
+        },
+        {
+          "championApiName": "DA_KSante19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_ThiefsGloves",
+            "DA_EdgeOfNight",
+            "DA_TitansResolve"
+          ],
+          "row": 3,
+          "col": 6
+        },
+        {
+          "championApiName": "DA_Seraphine19_Indie",
+          "targetStars": 3,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_Morellonomicon",
+            "DA_HextechGunblade",
+            "DA_VoidStaff"
+          ],
+          "row": 3,
+          "col": 1
+        },
+        {
+          "championApiName": "DA_Kennen19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_ThiefsGloves",
+            "DA_AdaptiveHelm",
+            "DA_Crownguard"
+          ],
+          "row": 0,
+          "col": 1
+        },
+        {
+          "championApiName": "DA_Lillia19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_ThiefsGloves",
+            "DA_SteraksGage",
+            "DA_RabadonsDeathcap"
+          ],
+          "row": 3,
+          "col": 5
+        },
+        {
+          "championApiName": "DA_Leona19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_GargoyleStoneplate",
+            "DA_SteraksGage",
+            "DA_AdaptiveHelm"
+          ],
+          "row": 0,
+          "col": 4
+        },
+        {
+          "championApiName": "DA_Vi19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_SteraksGage",
+            "DA_Bloodthirster",
+            "DA_Crownguard"
+          ],
+          "row": 0,
+          "col": 2
+        }
+      ],
+      "activeTraits": [
+        {
+          "traitName": "V\u1EC7 S\u0129",
+          "count": 6,
+          "activeMinUnits": 6,
+          "style": 4
+        },
+        {
+          "traitName": "K/DA",
+          "count": 4,
+          "activeMinUnits": 4,
+          "style": 2
+        },
+        {
+          "traitName": "EDM",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 4
+        },
+        {
+          "traitName": "T\u1ED1c K\u00EDch",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 1
+        },
+        {
+          "traitName": "Si\u00EAu Sao",
+          "count": 1,
+          "activeMinUnits": 1,
+          "style": 3
+        },
+        {
+          "traitName": "Heartsteel",
+          "count": 1,
+          "activeMinUnits": 1,
+          "style": 1
+        }
+      ],
+      "levelingGuide": "L\u00EAn c\u1EA5p 6 \u1EDF 3-2, slow roll tr\u00EAn 50 v\u00E0ng ki\u1EBFm 3\u2605 r\u1ED3i \u0111\u1EA9y c\u1EA5p 8.",
+      "teamPlannerCode": "",
+      "notes": "T\u1ED5ng h\u1EE3p t\u1EEB 6 l\u01B0\u1EE3t ch\u01A1i b\u1EADc Cao/Th\u00E1ch \u0110\u1EA5u (VN2).",
+      "isCustom": false,
+      "isPinned": false
+    },
+    {
+      "id": "riot-19-374b0cd8",
+      "name": "Rock Aurora",
+      "tier": "B",
+      "playstyle": "Fast 8",
+      "avgPlacement": 4.43,
+      "top4Rate": 42.9,
+      "winRate": 28.6,
+      "pickRate": 2,
+      "sampleCount": 7,
+      "units": [
+        {
+          "championApiName": "DA_Mel19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_Morellonomicon",
+            "DA_VoidStaff",
+            "DA_AdaptiveHelm"
+          ],
+          "row": 0,
+          "col": 2
+        },
+        {
+          "championApiName": "DA_Locke19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_EdgeOfNight",
+            "DA_ThiefsGloves",
+            "DA_HandOfJustice"
+          ],
+          "row": 3,
+          "col": 1
+        },
+        {
+          "championApiName": "DA_Swain19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_Jazz19_Emblem",
+            "DA_ThiefsGloves",
+            "DA_BrambleVest"
+          ],
+          "row": 0,
+          "col": 4
+        },
+        {
+          "championApiName": "DA_Bard19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_VoidStaff",
+            "DA_GiantSlayer",
+            "DA_Bard19_UniqueItem"
+          ],
+          "row": 3,
+          "col": 5
+        },
+        {
+          "championApiName": "DA_Alistar19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": true,
+          "recommendedItems": [
+            "DA_ProtectorsVow",
+            "DA_Evenshroud",
+            "DA_SpiritVisage"
+          ],
+          "row": 0,
+          "col": 3
+        },
+        {
+          "championApiName": "DA_Aurora19",
+          "targetStars": 2,
+          "isCarry": true,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_StrikersFlail",
+            "DA_SpearOfShojin",
+            "DA_RabadonsDeathcap"
+          ],
+          "row": 3,
+          "col": 0
+        },
+        {
+          "championApiName": "DA_Galio19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_IllBeats19_Emblem",
+            "DA_WarmogsArmor"
+          ],
+          "row": 0,
+          "col": 1
+        },
+        {
+          "championApiName": "DA_Pyke19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_GiantSlayer",
+            "DA_HandOfJustice",
+            "DA_HextechGunblade"
+          ],
+          "row": 3,
+          "col": 6
+        }
+      ],
+      "activeTraits": [
+        {
+          "traitName": "Rock",
+          "count": 3,
+          "activeMinUnits": 3,
+          "style": 2
+        },
+        {
+          "traitName": "Jazz",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 2
+        },
+        {
+          "traitName": "Ngo\u1EA1i \u0110\u1EA1o",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 2
+        },
+        {
+          "traitName": "Ph\u00E1p S\u01B0",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 1
+        },
+        {
+          "traitName": "H\u00E1t Ch\u00EDnh",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 1
+        },
+        {
+          "traitName": "T\u1ED1c K\u00EDch",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 1
+        },
+        {
+          "traitName": "\u0110\u1ED3ng Qu\u00EA",
+          "count": 1,
+          "activeMinUnits": 1,
+          "style": 3
+        }
+      ],
+      "levelingGuide": "2-1 l\u00EAn 4, 2-5 l\u00EAn 5, 3-2 l\u00EAn 6, 4-2 l\u00EAn 8 roll m\u1EA1nh t\u00ECm ch\u1EE7 l\u1EF1c 4 v\u00E0ng 2\u2605.",
+      "teamPlannerCode": "",
+      "notes": "T\u1ED5ng h\u1EE3p t\u1EEB 7 l\u01B0\u1EE3t ch\u01A1i b\u1EADc Cao/Th\u00E1ch \u0110\u1EA5u (VN2).",
+      "isCustom": false,
+      "isPinned": false
+    },
+    {
+      "id": "riot-19-3aa6b754",
+      "name": "Qiyana Reroll",
+      "tier": "B",
+      "playstyle": "Reroll",
+      "avgPlacement": 4.65,
+      "top4Rate": 41.2,
+      "winRate": 5.9,
+      "pickRate": 4.8,
+      "sampleCount": 17,
+      "units": [
+        {
+          "championApiName": "DA_Qiyana19",
+          "targetStars": 3,
+          "isCarry": true,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_EdgeOfNight",
+            "DA_HandOfJustice",
+            "DA_StrikersFlail"
+          ],
+          "row": 3,
+          "col": 0
+        },
+        {
+          "championApiName": "DA_Evelynn19",
+          "targetStars": 3,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_SpearOfShojin",
+            "DA_RabadonsDeathcap",
+            "DA_JeweledGauntlet"
+          ],
+          "row": 3,
+          "col": 5
+        },
+        {
+          "championApiName": "DA_Ekko19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_GargoyleStoneplate",
+            "DA_IonicSpark",
+            "DA_BrambleVest"
+          ],
+          "row": 0,
+          "col": 2
+        },
+        {
+          "championApiName": "DA_Gragas19",
+          "targetStars": 3,
+          "isCarry": false,
+          "isTank": true,
+          "recommendedItems": [
+            "DA_GargoyleStoneplate",
+            "DA_Evenshroud",
+            "DA_Crownguard"
+          ],
+          "row": 0,
+          "col": 3
+        },
+        {
+          "championApiName": "DA_Kennen19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_RanduinsOmen",
+            "DA_IonicSpark"
+          ],
+          "row": 0,
+          "col": 1
+        },
+        {
+          "championApiName": "DA_KSante19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_ProtectorsVow",
+            "DA_GargoyleStoneplate",
+            "DA_SunfireCape"
+          ],
+          "row": 0,
+          "col": 4
+        },
+        {
+          "championApiName": "DA_Graves19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_LastWhisper",
+            "DA_GiantSlayer",
+            "DA_Bloodthirster"
+          ],
+          "row": 3,
+          "col": 6
+        },
+        {
+          "championApiName": "DA_Aurora19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_RedBuff",
+            "DA_Morellonomicon",
+            "DA_ThiefsGloves"
+          ],
+          "row": 3,
+          "col": 1
+        }
+      ],
+      "activeTraits": [
+        {
+          "traitName": "K/DA",
+          "count": 6,
+          "activeMinUnits": 6,
+          "style": 2
+        },
+        {
+          "traitName": "Ngo\u1EA1i \u0110\u1EA1o",
+          "count": 3,
+          "activeMinUnits": 3,
+          "style": 4
+        },
+        {
+          "traitName": "True Damage",
+          "count": 3,
+          "activeMinUnits": 3,
+          "style": 1
+        },
+        {
+          "traitName": "V\u1EC7 S\u0129",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 1
+        },
+        {
+          "traitName": "D\u0169ng S\u0129",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 1
+        },
+        {
+          "traitName": "Heartsteel",
+          "count": 1,
+          "activeMinUnits": 1,
+          "style": 1
+        }
+      ],
+      "levelingGuide": "L\u00EAn c\u1EA5p 6 \u1EDF 3-2, slow roll tr\u00EAn 50 v\u00E0ng ki\u1EBFm 3\u2605 r\u1ED3i \u0111\u1EA9y c\u1EA5p 8.",
+      "teamPlannerCode": "",
+      "notes": "T\u1ED5ng h\u1EE3p t\u1EEB 17 l\u01B0\u1EE3t ch\u01A1i b\u1EADc Cao/Th\u00E1ch \u0110\u1EA5u (VN2).",
+      "isCustom": false,
+      "isPinned": false
+    },
+    {
+      "id": "riot-19-68727742",
+      "name": "Seraphine Reroll",
+      "tier": "C",
+      "playstyle": "Reroll",
+      "avgPlacement": 4.68,
+      "top4Rate": 48,
+      "winRate": 20,
+      "pickRate": 7.1,
+      "sampleCount": 25,
+      "units": [
+        {
+          "championApiName": "DA_Gragas19",
+          "targetStars": 3,
+          "isCarry": false,
+          "isTank": true,
+          "recommendedItems": [
+            "DA_GargoyleStoneplate",
+            "DA_WarmogsArmor",
+            "DA_SpiritVisage"
+          ],
+          "row": 0,
+          "col": 3
+        },
+        {
+          "championApiName": "DA_Neeko19",
+          "targetStars": 3,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_SpearOfShojin",
+            "DA_JeweledGauntlet",
+            "DA_VoidStaff"
+          ],
+          "row": 3,
+          "col": 5
+        },
+        {
+          "championApiName": "DA_Lillia19",
+          "targetStars": 3,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_GargoyleStoneplate",
+            "DA_IonicSpark",
+            "DA_ThiefsGloves"
+          ],
+          "row": 0,
+          "col": 1
+        },
+        {
+          "championApiName": "DA_Seraphine19_Indie",
+          "targetStars": 3,
+          "isCarry": true,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_KDA19_Emblem",
+            "DA_Morellonomicon",
+            "DA_VoidStaff"
+          ],
+          "row": 3,
+          "col": 0
+        },
+        {
+          "championApiName": "DA_Evelynn19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_JeweledGauntlet",
+            "DA_HandOfJustice",
+            "DA_GiantSlayer"
+          ],
+          "row": 3,
+          "col": 1
+        },
+        {
+          "championApiName": "DA_Ekko19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_WarmogsArmor",
+            "DA_GargoyleStoneplate",
+            "DA_ThiefsGloves"
+          ],
+          "row": 0,
+          "col": 4
+        },
+        {
+          "championApiName": "DA_Leona19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage",
+            "DA_SunfireCape"
+          ],
+          "row": 0,
+          "col": 2
+        },
+        {
+          "championApiName": "DA_AkaliKDA19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_Bloodthirster",
+            "DA_InfinityEdge",
+            "DA_HandOfJustice"
+          ],
+          "row": 3,
+          "col": 6
+        }
+      ],
+      "activeTraits": [
+        {
+          "traitName": "K/DA",
+          "count": 14,
+          "activeMinUnits": 14,
+          "style": 4
+        },
+        {
+          "traitName": "V\u1EC7 S\u0129",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 2
+        },
+        {
+          "traitName": "Phi Th\u01B0\u1EDDng",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 2
+        },
+        {
+          "traitName": "D\u0169ng S\u0129",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 1
+        },
+        {
+          "traitName": "Si\u00EAu Sao",
+          "count": 1,
+          "activeMinUnits": 1,
+          "style": 3
+        }
+      ],
+      "levelingGuide": "L\u00EAn c\u1EA5p 6 \u1EDF 3-2, slow roll tr\u00EAn 50 v\u00E0ng ki\u1EBFm 3\u2605 r\u1ED3i \u0111\u1EA9y c\u1EA5p 8.",
+      "teamPlannerCode": "",
+      "notes": "T\u1ED5ng h\u1EE3p t\u1EEB 25 l\u01B0\u1EE3t ch\u01A1i b\u1EADc Cao/Th\u00E1ch \u0110\u1EA5u (VN2).",
+      "isCustom": false,
+      "isPinned": false
+    },
+    {
+      "id": "riot-19-19b0180a",
+      "name": "K/DA Ahri",
+      "tier": "C",
+      "playstyle": "Fast 8",
+      "avgPlacement": 4.86,
+      "top4Rate": 50,
+      "winRate": 9.1,
+      "pickRate": 6.2,
+      "sampleCount": 22,
+      "units": [
+        {
+          "championApiName": "DA_19_Ahri",
+          "targetStars": 2,
+          "isCarry": true,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_JeweledGauntlet",
+            "DA_SpearOfShojin",
+            "DA_RabadonsDeathcap"
+          ],
+          "row": 3,
+          "col": 0
+        },
+        {
+          "championApiName": "DA_Leona19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_GargoyleStoneplate",
+            "DA_SteadfastHeart",
+            "DA_SpiritVisage"
+          ],
+          "row": 0,
+          "col": 2
+        },
+        {
+          "championApiName": "DA_Mel19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_VoidStaff",
+            "DA_JeweledGauntlet",
+            "DA_SpearOfShojin"
+          ],
+          "row": 3,
+          "col": 1
+        },
+        {
+          "championApiName": "DA_Garen19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": true,
+          "recommendedItems": [
+            "DA_SteraksGage",
+            "DA_GargoyleStoneplate",
+            "DA_WarmogsArmor"
+          ],
+          "row": 0,
+          "col": 3
+        },
+        {
+          "championApiName": "DA_KSante19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_ThiefsGloves",
+            "DA_SunfireCape",
+            "DA_InfinityEdge"
+          ],
+          "row": 0,
+          "col": 4
+        },
+        {
+          "championApiName": "DA_Swain19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [],
+          "row": 1,
+          "col": 3
+        },
+        {
+          "championApiName": "DA_Galio19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_AdaptiveHelm",
+            "DA_SteadfastHeart",
+            "DA_SunfireCape"
+          ],
+          "row": 0,
+          "col": 1
+        },
+        {
+          "championApiName": "DA_Nidalee19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_Morellonomicon",
+            "DA_VoidStaff",
+            "DA_RedBuff"
+          ],
+          "row": 3,
+          "col": 6
+        }
+      ],
+      "activeTraits": [
+        {
+          "traitName": "K/DA",
+          "count": 4,
+          "activeMinUnits": 4,
+          "style": 2
+        },
+        {
+          "traitName": "Bi\u00EAn \u0110\u1EA1o",
+          "count": 3,
+          "activeMinUnits": 3,
+          "style": 2
+        },
+        {
+          "traitName": "Ph\u00E1p S\u01B0",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 2
+        },
+        {
+          "traitName": "V\u1EC7 S\u0129",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 2
+        },
+        {
+          "traitName": "Jazz",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 2
+        },
+        {
+          "traitName": "H\u00E1t Ch\u00EDnh",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 1
+        },
+        {
+          "traitName": "R\u0026B",
+          "count": 1,
+          "activeMinUnits": 1,
+          "style": 4
+        }
+      ],
+      "levelingGuide": "2-1 l\u00EAn 4, 2-5 l\u00EAn 5, 3-2 l\u00EAn 6, 4-2 l\u00EAn 8 roll m\u1EA1nh t\u00ECm ch\u1EE7 l\u1EF1c 4 v\u00E0ng 2\u2605.",
+      "teamPlannerCode": "",
+      "notes": "T\u1ED5ng h\u1EE3p t\u1EEB 22 l\u01B0\u1EE3t ch\u01A1i b\u1EADc Cao/Th\u00E1ch \u0110\u1EA5u (VN2).",
+      "isCustom": false,
+      "isPinned": false
+    },
+    {
+      "id": "riot-19-19b0180a",
+      "name": "K/DA Ahri",
+      "tier": "C",
+      "playstyle": "Fast 8",
+      "avgPlacement": 4.89,
+      "top4Rate": 41.3,
+      "winRate": 6.5,
+      "pickRate": 13,
+      "sampleCount": 46,
+      "units": [
+        {
+          "championApiName": "DA_19_Ahri",
+          "targetStars": 2,
+          "isCarry": true,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_JeweledGauntlet",
+            "DA_BlueBuff",
+            "DA_RabadonsDeathcap"
+          ],
+          "row": 3,
+          "col": 0
+        },
+        {
+          "championApiName": "DA_Garen19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": true,
+          "recommendedItems": [
+            "DA_SteraksGage",
+            "DA_GargoyleStoneplate",
+            "DA_WarmogsArmor"
+          ],
+          "row": 0,
+          "col": 3
+        },
+        {
+          "championApiName": "DA_Alune19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_JeweledGauntlet",
+            "DA_Morellonomicon",
+            "DA_SpearOfShojin"
+          ],
+          "row": 3,
+          "col": 6
+        },
+        {
+          "championApiName": "DA_Leona19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_GargoyleStoneplate",
+            "DA_WarmogsArmor",
+            "DA_Crownguard"
+          ],
+          "row": 0,
+          "col": 2
+        },
+        {
+          "championApiName": "DA_KSante19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_GargoyleStoneplate",
+            "DA_ThiefsGloves",
+            "DA_ProtectorsVow"
+          ],
+          "row": 0,
+          "col": 4
+        },
+        {
+          "championApiName": "DA_Malzahar19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_Manager19_Emblem",
+            "DA_RedBuff",
+            "DA_Morellonomicon"
+          ],
+          "row": 3,
+          "col": 5
+        },
+        {
+          "championApiName": "DA_Yone19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_ThiefsGloves",
+            "DA_EdgeOfNight",
+            "DA_KrakensFury"
+          ],
+          "row": 3,
+          "col": 1
+        },
+        {
+          "championApiName": "DA_Viego19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_DemonVision19_Emblem",
+            "DA_ThiefsGloves",
+            "DA_RedBuff"
+          ],
+          "row": 3,
+          "col": 2
+        }
+      ],
+      "activeTraits": [
+        {
+          "traitName": "K/DA",
+          "count": 4,
+          "activeMinUnits": 4,
+          "style": 2
+        },
+        {
+          "traitName": "Bi\u00EAn \u0110\u1EA1o",
+          "count": 3,
+          "activeMinUnits": 3,
+          "style": 4
+        },
+        {
+          "traitName": "Heartsteel",
+          "count": 3,
+          "activeMinUnits": 3,
+          "style": 2
+        },
+        {
+          "traitName": "Qu\u1EA3n L\u00FD",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 4
+        },
+        {
+          "traitName": "Phi Th\u01B0\u1EDDng",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 4
+        },
+        {
+          "traitName": "V\u1EC7 S\u0129",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 1
+        },
+        {
+          "traitName": "\u0110\u1ED3 T\u1EC3",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 1
+        }
+      ],
+      "levelingGuide": "2-1 l\u00EAn 4, 2-5 l\u00EAn 5, 3-2 l\u00EAn 6, 4-2 l\u00EAn 8 roll m\u1EA1nh t\u00ECm ch\u1EE7 l\u1EF1c 4 v\u00E0ng 2\u2605.",
+      "teamPlannerCode": "",
+      "notes": "T\u1ED5ng h\u1EE3p t\u1EEB 46 l\u01B0\u1EE3t ch\u01A1i b\u1EADc Cao/Th\u00E1ch \u0110\u1EA5u (VN2).",
+      "isCustom": false,
+      "isPinned": false
+    },
+    {
+      "id": "riot-19-15190a3f",
+      "name": "C\u1ED5 \u0110i\u1EC3n Jhin",
+      "tier": "C",
+      "playstyle": "Fast 8",
+      "avgPlacement": 5.35,
+      "top4Rate": 30.4,
+      "winRate": 0,
+      "pickRate": 6.5,
+      "sampleCount": 23,
+      "units": [
+        {
+          "championApiName": "DA_Thresh19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": true,
+          "recommendedItems": [
+            "DA_GargoyleStoneplate",
+            "DA_Crownguard",
+            "DA_SpiritVisage"
+          ],
+          "row": 0,
+          "col": 3
+        },
+        {
+          "championApiName": "DA_Jhin19",
+          "targetStars": 2,
+          "isCarry": true,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_InfinityEdge",
+            "DA_LastWhisper",
+            "DA_GuinsoosRageblade"
+          ],
+          "row": 3,
+          "col": 0
+        },
+        {
+          "championApiName": "DA_Nasus19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_SunfireCape",
+            "DA_SteadfastHeart",
+            "DA_RanduinsOmen"
+          ],
+          "row": 0,
+          "col": 0
+        },
+        {
+          "championApiName": "DA_Vladimir19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_AdaptiveHelm",
+            "DA_Morellonomicon",
+            "DA_BlueBuff"
+          ],
+          "row": 0,
+          "col": 2
+        },
+        {
+          "championApiName": "DA_Galio19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_Virtuosos19_Emblem",
+            "DA_SunfireCape",
+            "DA_WarmogsArmor"
+          ],
+          "row": 0,
+          "col": 1
+        },
+        {
+          "championApiName": "DA_KSante19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_SunfireCape",
+            "DA_Evenshroud",
+            "DA_Jazz19_Emblem"
+          ],
+          "row": 0,
+          "col": 5
+        },
+        {
+          "championApiName": "DA_Lucian19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_Virtuosos19_Emblem"
+          ],
+          "row": 1,
+          "col": 3
+        },
+        {
+          "championApiName": "DA_Mel19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_Virtuosos19_Emblem",
+            "DA_AdaptiveHelm",
+            "DA_Morellonomicon"
+          ],
+          "row": 0,
+          "col": 4
+        }
+      ],
+      "activeTraits": [
+        {
+          "traitName": "C\u1ED5 \u0110i\u1EC3n",
+          "count": 5,
+          "activeMinUnits": 5,
+          "style": 4
+        },
+        {
+          "traitName": "Jazz",
+          "count": 3,
+          "activeMinUnits": 3,
+          "style": 4
+        },
+        {
+          "traitName": "Ph\u00E1p S\u01B0",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 1
+        },
+        {
+          "traitName": "V\u1EC7 S\u0129",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 1
+        },
+        {
+          "traitName": "H\u00E1t Ch\u00EDnh",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 1
+        },
+        {
+          "traitName": "Encore",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 1
+        },
+        {
+          "traitName": "Heartsteel",
+          "count": 1,
+          "activeMinUnits": 1,
+          "style": 1
+        }
+      ],
+      "levelingGuide": "2-1 l\u00EAn 4, 2-5 l\u00EAn 5, 3-2 l\u00EAn 6, 4-2 l\u00EAn 8 roll m\u1EA1nh t\u00ECm ch\u1EE7 l\u1EF1c 4 v\u00E0ng 2\u2605.",
+      "teamPlannerCode": "",
+      "notes": "T\u1ED5ng h\u1EE3p t\u1EEB 23 l\u01B0\u1EE3t ch\u01A1i b\u1EADc Cao/Th\u00E1ch \u0110\u1EA5u (VN2).",
+      "isCustom": false,
+      "isPinned": false
+    },
+    {
+      "id": "riot-19-12a5a34a",
+      "name": "D\u0169ng S\u0129 Vayne",
+      "tier": "C",
+      "playstyle": "Fast 8",
+      "avgPlacement": 5.5,
+      "top4Rate": 16.7,
+      "winRate": 0,
+      "pickRate": 1.7,
+      "sampleCount": 6,
+      "units": [
+        {
+          "championApiName": "DA_Vayne19",
+          "targetStars": 2,
+          "isCarry": true,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_GuinsoosRageblade",
+            "DA_InfinityEdge",
+            "DA_Deathblade"
+          ],
+          "row": 3,
+          "col": 0
+        },
+        {
+          "championApiName": "DA_Draven19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_LastWhisper",
+            "DA_RedBuff"
+          ],
+          "row": 3,
+          "col": 1
+        },
+        {
+          "championApiName": "DA_Gnar19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_LastWhisper"
+          ],
+          "row": 3,
+          "col": 5
+        },
+        {
+          "championApiName": "DA_Olaf19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_ZZRotPortal"
+          ],
+          "row": 1,
+          "col": 3
+        },
+        {
+          "championApiName": "DA_Yorick19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_WarmogsArmor",
+            "DA_ThiefsGloves",
+            "DA_NashorsTooth"
+          ],
+          "row": 0,
+          "col": 2
+        },
+        {
+          "championApiName": "DA_Braum19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_SunfireCape",
+            "DA_WarmogsArmor",
+            "DA_ProtectorsVow"
+          ],
+          "row": 0,
+          "col": 4
+        },
+        {
+          "championApiName": "DA_Zac19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": true,
+          "recommendedItems": [
+            "DA_GargoyleStoneplate",
+            "DA_DragonsClaw",
+            "DA_Crownguard"
+          ],
+          "row": 0,
+          "col": 3
+        },
+        {
+          "championApiName": "DA_Vi19",
+          "targetStars": 2,
+          "isCarry": false,
+          "isTank": false,
+          "recommendedItems": [
+            "DA_SteraksGage",
+            "DA_EdgeOfNight",
+            "DA_InfinityEdge"
+          ],
+          "row": 3,
+          "col": 6
+        }
+      ],
+      "activeTraits": [
+        {
+          "traitName": "D\u0169ng S\u0129",
+          "count": 4,
+          "activeMinUnits": 4,
+          "style": 4
+        },
+        {
+          "traitName": "X\u1EA1 Thu\u1EADt S\u01B0",
+          "count": 4,
+          "activeMinUnits": 4,
+          "style": 4
+        },
+        {
+          "traitName": "Pentakill",
+          "count": 3,
+          "activeMinUnits": 3,
+          "style": 1
+        },
+        {
+          "traitName": "Illbeats",
+          "count": 2,
+          "activeMinUnits": 2,
+          "style": 2
+        }
+      ],
+      "levelingGuide": "2-1 l\u00EAn 4, 2-5 l\u00EAn 5, 3-2 l\u00EAn 6, 4-2 l\u00EAn 8 roll m\u1EA1nh t\u00ECm ch\u1EE7 l\u1EF1c 4 v\u00E0ng 2\u2605.",
+      "teamPlannerCode": "",
+      "notes": "T\u1ED5ng h\u1EE3p t\u1EEB 6 l\u01B0\u1EE3t ch\u01A1i b\u1EADc Cao/Th\u00E1ch \u0110\u1EA5u (VN2).",
+      "isCustom": false,
+      "isPinned": false
+    }
+  ]
+}

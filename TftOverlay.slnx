@@ -2,6 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/TftOverlay.App/TftOverlay.App.csproj" />
     <Project Path="src/TftOverlay.Core/TftOverlay.Core.csproj" />
+    <Project Path="src/TftOverlay.FeedBuilder/TftOverlay.FeedBuilder.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/TftOverlay.Tests/TftOverlay.Tests.csproj" />
